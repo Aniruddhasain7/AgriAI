@@ -19,6 +19,7 @@
 ## 🌟 Core Features
 
 ### 1. 🍃 AI Leaf Disease Detection (TensorFlow Lite / LiteRT CNN)
+
 The **AI Leaf Disease Scanner** enables farmers to identify plant pathologies in seconds using just a smartphone or webcam photograph, minimizing crop loss through early intervention.
 
 - **Dual Capture Modes**:
@@ -29,7 +30,7 @@ The **AI Leaf Disease Scanner** enables farmers to identify plant pathologies in
   - Exported to **TensorFlow Lite (`.tflite`) format** executed via Google’s **LiteRT runtime (`ai-edge-litert`)**, providing low-latency inference (~1.2 seconds) with a compact memory footprint (~17 MB).
 - **Supported Crops & 15 Pathology Classes**:
   - **Pepper (Bell)**: Bacterial Spot, Healthy
-  - **Potato**: Early Blight (*Alternaria solani*), Late Blight (*Phytophthora infestans*), Healthy
+  - **Potato**: Early Blight (_Alternaria solani_), Late Blight (_Phytophthora infestans_), Healthy
   - **Tomato**: Bacterial Spot, Early Blight, Late Blight, Leaf Mold, Septoria Leaf Spot, Two-Spotted Spider Mites, Target Spot, Yellow Leaf Curl Virus, Mosaic Virus, Healthy
 - **Diagnostic Output & Remediation**:
   - **Primary Diagnosis & Confidence Score**: Displayed as a percentage score (e.g., 98.4%).
@@ -40,6 +41,7 @@ The **AI Leaf Disease Scanner** enables farmers to identify plant pathologies in
 ---
 
 ### 2. 🌾 Crop Harvest Yield Prediction (FAO Random Forest Regressor)
+
 The **Harvest Yield Predictor** helps farm managers, agricultural banks, and policymakers forecast expected seasonal harvest yields per hectare before harvesting begins.
 
 - **Agronomic Factors Analyzed**:
@@ -57,6 +59,7 @@ The **Harvest Yield Predictor** helps farm managers, agricultural banks, and pol
 ---
 
 ### 3. 🌱 AI Crop Recommendation (Random Forest Classifier)
+
 The **Crop Recommendation Engine** helps growers select the most profitable and high-yielding crops suited to their farm's specific soil chemistry and ambient environmental conditions.
 
 - **Multi-Variate Input Features**:
@@ -73,6 +76,7 @@ The **Crop Recommendation Engine** helps growers select the most profitable and 
 ---
 
 ### 4. 🧪 Soil Chemistry & N-P-K Nutrient Balancer (Rule-Based Soil Science)
+
 The **Soil Nutrient Balancer** bridges the gap between raw laboratory soil test reports and practical field fertilization schedules, preventing both soil depletion and expensive over-fertilization.
 
 - **Crop-Specific Target Profiling**:
@@ -91,6 +95,7 @@ The **Soil Nutrient Balancer** bridges the gap between raw laboratory soil test 
 ---
 
 ### 5. ☀️ Real-Time Agro-Meteorology Radar & Spraying Advisory
+
 The **Weather Advisory Module** provides micro-climate field radar and localized agronomic weather advisories to safeguard crops against rain wash-off, frost, and high-wind spray drift.
 
 - **Precision Location Detection**:
@@ -109,6 +114,7 @@ The **Weather Advisory Module** provides micro-climate field radar and localized
 ---
 
 ### 6. 📈 Mandi Market Price Forecasting & AI Selling Advisory (Multi-Horizon ML Random Forest Regressor)
+
 The **Market Price Predictor** empowers farmers and agricultural traders to anticipate market fluctuations, pinpoint high-profit selling windows, and avoid distress selling across Agricultural Produce Market Committees (APMC mandis) throughout India.
 
 - **Multi-Horizon Machine Learning Architecture**:
@@ -132,7 +138,7 @@ The **Market Price Predictor** empowers farmers and agricultural traders to anti
   - **Dynamic Confidence Bands**: Displays expected minimum and maximum price volatility boundaries (`min_expected_price` to `max_expected_price`) for risk-aware decisions.
   - **Interactive Hover Tooltips**: Instant hover inspect cards detailing predicted rate, confidence spread, and daily net change.
 - **Strategic AI Selling Recommendations**:
-  - 🟢 **HOLD**: Triggered when predicted price gain reaches +1.5% or higher. Pinpoints the optimal liquidation date (e.g., *"Prices are expected to rise by +4.2% (+₹180/qtl), peaking around Oct 14 at ~₹4,450/qtl. It is recommended to hold your produce for better returns"*).
+  - 🟢 **HOLD**: Triggered when predicted price gain reaches +1.5% or higher. Pinpoints the optimal liquidation date (e.g., _"Prices are expected to rise by +4.2% (+₹180/qtl), peaking around Oct 14 at ~₹4,450/qtl. It is recommended to hold your produce for better returns"_).
   - 🔴 **SELL NOW**: Detects declining market momentum or impending price drops, recommending immediate liquidation at current rates to lock in maximum profit.
   - 🟡 **MONITOR MARKET**: Range-bound, sideways price action, advising farmers to execute staggered sales or watch daily mandi arrival volumes.
 - **Actionable KPI Metric Cards & Tabular Breakdown**:
@@ -144,6 +150,7 @@ The **Market Price Predictor** empowers farmers and agricultural traders to anti
 ---
 
 ### 7. 💬 Multilingual AI Agronomist Consultation (Groq LLM)
+
 The **AI Agronomist Chatbot** provides round-the-clock conversational assistance for complex agronomic queries that go beyond structured forms.
 
 - **High-Throughput Inference**:
@@ -158,6 +165,7 @@ The **AI Agronomist Chatbot** provides round-the-clock conversational assistance
 ---
 
 ### 8. 🛡️ User Authentication, History & Adaptive Interface
+
 - **Secure Authentication**:
   - Cryptographically secure **PBKDF2 password hashing with salt** and token-based session management (`/api/auth/register`, `/api/auth/login`).
   - Protected client-side routes ensure sensitive farm data and prediction logs remain private.
@@ -184,7 +192,7 @@ The **AI Agronomist Chatbot** provides round-the-clock conversational assistance
 | **ML Inference**            | LiteRT (ai-edge-litert) | `>=2.0.0`            | Lightweight TensorFlow Lite inference engine for Custom Deep CNN disease model (~17 MB runtime) |
 | **Model Training & Export** | TensorFlow              | `v2.16+`             | Custom Deep CNN architecture on PlantVillage dataset & TFLite export                            |
 | **Machine Learning**        | Scikit-Learn            | `v1.6.1`             | Random Forest Crop Yield, Crop Recommender & Multi-Horizon Mandi Price Forecaster               |
-| **Model Serialization**     | Joblib                  | `v1.4.2`             | High-efficiency model persistence & compression for Random Forest estimators (`.joblib`)       |
+| **Model Serialization**     | Joblib                  | `v1.4.2`             | High-efficiency model persistence & compression for Random Forest estimators (`.joblib`)        |
 | **Data Processing**         | NumPy & Pandas          | `v1.26.4 / v2.2.2`   | Dataset transformations & array calculations                                                    |
 | **AI Assistant**            | Groq AI API             | `>=0.18.0`           | Multilingual agricultural LLM chatbot (`openai/gpt-oss-120b` / `openai/gpt-oss-20b`)            |
 | **Database ORM**            | Flask-SQLAlchemy        | `v3.1.1`             | Unified PostgreSQL ORM (Neon / Cloud / Docker)                                                  |
@@ -253,11 +261,11 @@ graph TB
 
 ### 🏢 3-Tier Layer Breakdown
 
-|    Tier    | Layer                                               | Deployment Environment                | Key Technologies                                           | Core Responsibilities                                                                                                                                                                                                                                                                                                            |
-| :--------: | :-------------------------------------------------- | :------------------------------------ | :--------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Tier 1** | **Presentation Tier** _(Client Layer)_              | Vercel Static Cloud                   | React 19, Vite, Vanilla CSS3 Glassmorphism, i18next        | • Renders responsive single-page user interfaces.<br>• Handles live camera access and crop leaf image pre-processing.<br>• Manages client-side routing, state, and multi-language switching (EN/HI/BN).<br>• Formats and dispatches HTTPS REST requests to backend API.                                                          |
-| **Tier 2** | **Application Tier** _(Business & AI Logic Layer)_  | Render Web Service (Docker Container) | Flask 3, Gunicorn, LiteRT, Scikit-Learn, Groq              | • Hosts REST API endpoints, routing, CORS, and request verification.<br>• Manages PBKDF2 password hashing and secure token sessions.<br>• Executes fast, local ML model inference (TFLite CNN leaf scanning, Random Forest crop/yield ML, and Multi-Horizon APMC mandi price forecasting).<br>• Connects to Groq LLM for AI consultation, fetches live meteorological feeds, and generates plain-language farmer advisories and selling recommendations. |
-| **Tier 3** | **Data Tier** _(Persistence & Model Storage Layer)_ | Neon Serverless PostgreSQL Cloud      | PostgreSQL RDBMS, Flask-SQLAlchemy ORM, Local Disk Storage | • Stores relational database tables (`users`, `disease_history`, `prediction_history`).<br>• Maintains database connection pooling (Session mode) for reliable transactions.<br>• Stores version-locked pre-trained ML weights (`.tflite`, `.joblib`) and label mappings.                                                        |
+|    Tier    | Layer                                               | Deployment Environment                | Key Technologies                                           | Core Responsibilities                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| :--------: | :-------------------------------------------------- | :------------------------------------ | :--------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tier 1** | **Presentation Tier** _(Client Layer)_              | Vercel Static Cloud                   | React 19, Vite, Vanilla CSS3 Glassmorphism, i18next        | • Renders responsive single-page user interfaces.<br>• Handles live camera access and crop leaf image pre-processing.<br>• Manages client-side routing, state, and multi-language switching (EN/HI/BN).<br>• Formats and dispatches HTTPS REST requests to backend API.                                                                                                                                                                                                                        |
+| **Tier 2** | **Application Tier** _(Business & AI Logic Layer)_  | Render Web Service (Docker Container) | Flask 3, Gunicorn, LiteRT, Scikit-Learn, Groq              | • Hosts REST API endpoints, routing, CORS, and request verification.<br>• Manages PBKDF2 password hashing and secure token sessions.<br>• Executes fast, local ML model inference (TFLite CNN leaf scanning, Random Forest crop/yield ML, and Multi-Horizon APMC mandi price forecasting with rule-based selling recommendations).<br>• Connects to Groq LLM exclusively for multilingual conversational AI consultation, and integrates live meteorological feeds for smart spray advisories. |
+| **Tier 3** | **Data Tier** _(Persistence & Model Storage Layer)_ | Neon Serverless PostgreSQL Cloud      | PostgreSQL RDBMS, Flask-SQLAlchemy ORM, Local Disk Storage | • Stores relational database tables (`users`, `disease_history`, `prediction_history`).<br>• Maintains database connection pooling (Session mode) for reliable transactions.<br>• Stores version-locked pre-trained ML weights (`.tflite`, `.joblib`) and label mappings.                                                                                                                                                                                                                      |
 
 ---
 
@@ -407,21 +415,21 @@ The application can be deployed using a **free-forever cloud stack**:
 
 ## 📡 API Endpoints
 
-| Method | Endpoint                   | Description                                              |
-| ------ | -------------------------- | -------------------------------------------------------- |
-| `GET`  | `/api/health`              | Service health check                                     |
-| `POST` | `/api/auth/register`       | User registration                                        |
-| `POST` | `/api/auth/login`          | User authentication & token issuance                     |
-| `GET`  | `/api/auth/me`             | Fetch authenticated user profile                         |
-| `POST` | `/api/disease/predict`     | Leaf disease diagnosis from photo scan                   |
-| `GET`  | `/api/disease/history`     | Retrieve past disease diagnosis history                  |
-| `POST` | `/api/crop/recommend`      | Crop recommendation based on soil N-P-K & weather inputs |
-| `POST` | `/api/yield/predict`       | Crop harvest yield prediction (tonnes/hectare)           |
-| `POST` | `/api/soil/recommend`      | Calculate optimal N-P-K fertilizer balancing ratios      |
-| `GET`  | `/api/weather/advice`      | Live weather forecast & 3-day farming advisory           |
-| `GET`  | `/api/market/commodities`  | List 100+ supported agricultural commodities with average modal prices & market counts |
-| `GET`  | `/api/market/mandis`       | Query APMC mandis, districts, states & modal prices for a selected crop (`?crop=Wheat`) |
+| Method | Endpoint                   | Description                                                                                            |
+| ------ | -------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `GET`  | `/api/health`              | Service health check                                                                                   |
+| `POST` | `/api/auth/register`       | User registration                                                                                      |
+| `POST` | `/api/auth/login`          | User authentication & token issuance                                                                   |
+| `GET`  | `/api/auth/me`             | Fetch authenticated user profile                                                                       |
+| `POST` | `/api/disease/predict`     | Leaf disease diagnosis from photo scan                                                                 |
+| `GET`  | `/api/disease/history`     | Retrieve past disease diagnosis history                                                                |
+| `POST` | `/api/crop/recommend`      | Crop recommendation based on soil N-P-K & weather inputs                                               |
+| `POST` | `/api/yield/predict`       | Crop harvest yield prediction (tonnes/hectare)                                                         |
+| `POST` | `/api/soil/recommend`      | Calculate optimal N-P-K fertilizer balancing ratios                                                    |
+| `GET`  | `/api/weather/advice`      | Live weather forecast & 3-day farming advisory                                                         |
+| `GET`  | `/api/market/commodities`  | List 100+ supported agricultural commodities with average modal prices & market counts                 |
+| `GET`  | `/api/market/mandis`       | Query APMC mandis, districts, states & modal prices for a selected crop (`?crop=Wheat`)                |
 | `GET`  | `/api/market/predict`      | Multi-horizon price forecast (7/14/30 days), peak window & AI selling advice (`?crop=&mandi=&period=`) |
-| `GET`  | `/api/market/trend`        | Backward-compatible alias to `/api/market/predict`       |
-| `POST` | `/api/chatbot/message`     | Multilingual AI farming assistant (Groq LLM)             |
-| `GET`  | `/api/predictions/history` | Query user prediction logs filtered by tool type         |
+| `GET`  | `/api/market/trend`        | Backward-compatible alias to `/api/market/predict`                                                     |
+| `POST` | `/api/chatbot/message`     | Multilingual AI farming assistant (Groq LLM)                                                           |
+| `GET`  | `/api/predictions/history` | Query user prediction logs filtered by tool type                                                       |
