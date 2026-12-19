@@ -106,13 +106,7 @@ export default function CropRecommendation() {
 
       <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400">
         <form onSubmit={handleSubmit}>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: "20px",
-            }}
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-0">
             <div className="flex flex-col gap-2 mb-5 text-left">
               <label className="text-[14px] font-semibold text-text-main flex items-center gap-1.5 [&_svg]:text-primary-500 [&_svg]:shrink-0">
                 <Layers size={16} style={{ color: "var(--primary-500)" }} />
@@ -274,15 +268,7 @@ export default function CropRecommendation() {
         {result && result.recommended_crop && (
           <div style={{ marginTop: "36px", display: "flex", flexDirection: "column", gap: "24px" }}>
             <div
-              className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md transition-all duration-250 ease-out hover:border-primary-400 !bg-[image:var(--hero-bg)] !border-[var(--hero-border)] p-4 md:p-9"
-              style={{
-                padding: "32px 28px",
-                borderRadius: "var(--radius-md)",
-                border: "1px solid var(--primary-500)",
-                position: "relative",
-                overflow: "hidden",
-                textAlign: "left",
-              }}
+              className="bg-bg-card border border-primary-500 shadow-[var(--shadow-md)] backdrop-blur-xl rounded-md transition-all duration-250 ease-out hover:border-primary-400 !bg-[image:var(--hero-bg)] !border-[var(--hero-border)] p-5 sm:p-7 md:p-8 relative overflow-hidden text-left"
             >
               <div
                 style={{
@@ -331,50 +317,15 @@ export default function CropRecommendation() {
                 )}
               </div>
 
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "16px",
-                  margin: "8px 0 12px 0",
-                }}
-              >
-                <div
-                  style={{
-                    fontSize: "36px",
-                    background: "rgba(16, 185, 129, 0.1)",
-                    width: "68px",
-                    height: "68px",
-                    borderRadius: "var(--radius-md)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    border: "1px solid rgba(16, 185, 129, 0.2)",
-                    color: "var(--primary-500)",
-                  }}
-                >
-                  <Sprout size={36} />
+              <div className="flex items-center gap-3.5 sm:gap-4 mt-2 mb-3">
+                <div className="w-12 h-12 sm:w-[68px] sm:h-[68px] rounded-md bg-primary-500/10 border border-primary-500/20 flex items-center justify-center text-primary-500 shrink-0">
+                  <Sprout size={28} className="sm:w-9 sm:h-9" />
                 </div>
-                <div>
-                  <h2
-                    style={{
-                      fontSize: "38px",
-                      fontWeight: 800,
-                      textTransform: "capitalize",
-                      color: "var(--text-main)",
-                      margin: 0,
-                      lineHeight: 1.1,
-                    }}
-                  >
+                <div className="min-w-0">
+                  <h2 className="text-[26px] sm:text-[38px] font-extrabold capitalize text-text-main m-0 leading-[1.1] break-words">
                     {result.recommended_crop}
                   </h2>
-                  <span
-                    style={{
-                      fontSize: "14px",
-                      color: "var(--text-muted)",
-                      fontWeight: 500,
-                    }}
-                  >
+                  <span className="text-[13px] sm:text-[14px] text-text-muted font-medium">
                     Highest predicted suitability for your soil and weather profile
                   </span>
                 </div>
@@ -382,14 +333,7 @@ export default function CropRecommendation() {
             </div>
 
             {result.top_recommendations && result.top_recommendations.length > 0 && (
-              <div
-                className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400"
-                style={{
-                  padding: "24px 28px",
-                  borderRadius: "var(--radius-md)",
-                  border: "1px solid var(--border-color)",
-                }}
-              >
+              <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-md p-4 sm:p-6 md:p-7 transition-all duration-250 ease-out hover:border-primary-400">
                 <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "6px" }}>
                   <BarChart3 size={20} style={{ color: "var(--primary-500)" }} />
                   <h3 style={{ fontSize: "18px", fontWeight: 700, margin: 0, color: "var(--text-main)" }}>

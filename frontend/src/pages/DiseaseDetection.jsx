@@ -233,7 +233,7 @@ export default function DiseaseDetection() {
       <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400">
         <form onSubmit={handleSubmit}>
           <div
-            className={`dropzone ${preview ? "active" : ""} ${isDragging ? "dragging" : ""}`}
+            className={`dropzone px-4 py-6 sm:px-5 sm:py-8 ${preview ? "active" : ""} ${isDragging ? "dragging" : ""}`}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
@@ -241,7 +241,6 @@ export default function DiseaseDetection() {
             style={{
               position: "relative",
               cursor: "pointer",
-              padding: "32px 20px",
               border: isDragging ? "2px dashed var(--primary-500)" : undefined,
               backgroundColor: isDragging
                 ? "rgba(16, 185, 129, 0.05)"
@@ -536,7 +535,7 @@ export default function DiseaseDetection() {
                 />
               </div>
 
-              <div style={{ display: "flex", gap: "12px", marginTop: "20px" }}>
+              <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 mt-4 sm:mt-5">
                 <button
                   type="button"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px]"
@@ -548,9 +547,8 @@ export default function DiseaseDetection() {
 
                 <button
                   type="button"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-bg-input border border-border-theme text-text-main font-heading font-semibold text-[14.5px] rounded-sm cursor-pointer no-underline transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-primary-500 hover:text-primary-500 hover:bg-primary-500/8 hover:shadow-[0_6px_18px_rgba(16,185,129,0.15)] active:translate-y-0 active:scale-[0.98] max-md:min-h-[44px] max-md:text-[15px] max-md:w-full"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-bg-input border border-border-theme text-text-main font-heading font-semibold text-[14.5px] rounded-sm cursor-pointer no-underline transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-primary-500 hover:text-primary-500 hover:bg-primary-500/8 hover:shadow-[0_6px_18px_rgba(16,185,129,0.15)] active:translate-y-0 active:scale-[0.98] max-md:min-h-[44px] max-md:text-[15px] w-full sm:w-auto"
                   onClick={closeCamera}
-                  style={{ width: "auto" }}
                 >
                   Cancel
                 </button>
@@ -589,14 +587,7 @@ export default function DiseaseDetection() {
               <h3 style={{ fontSize: "20px" }}>Diagnosis Summary</h3>
             </div>
 
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                gap: "16px",
-                marginBottom: "24px",
-              }}
-            >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-5 sm:mb-6">
               <div
                 style={{
                   padding: "16px",
@@ -755,12 +746,7 @@ export default function DiseaseDetection() {
 
       {historyLogs.length > 0 && (
         <div
-          className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400"
-          style={{
-            marginTop: "32px",
-            padding: "24px",
-            textAlign: "left",
-          }}
+          className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-md p-4 sm:p-6 transition-all duration-250 ease-out hover:border-primary-400 mt-6 sm:mt-8 text-left"
         >
           <div
             style={{
@@ -818,13 +804,9 @@ export default function DiseaseDetection() {
             </span>
           </div>
 
-          <div style={{ overflowX: "auto" }}>
+          <div className="w-full overflow-x-auto">
             <table
-              style={{
-                width: "100%",
-                borderCollapse: "collapse",
-                fontSize: "13.5px",
-              }}
+              className="w-full min-w-[560px] border-collapse text-[13px] sm:text-[13.5px]"
             >
               <thead>
                 <tr

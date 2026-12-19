@@ -128,13 +128,7 @@ export default function YieldPrediction() {
 
       <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400">
         <form onSubmit={handleSubmit}>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-              gap: "20px",
-            }}
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-0">
             <div className="flex flex-col gap-2 mb-5 text-left">
               <label className="text-[14px] font-semibold text-text-main flex items-center gap-1.5 [&_svg]:shrink-0">
                 <Globe size={16} style={{ color: "#3b82f6" }} /> Country / Region
@@ -291,31 +285,14 @@ export default function YieldPrediction() {
               <span>Estimated Harvest Yield</span>
             </div>
 
-            <h2
-              style={{
-                fontSize: "42px",
-                fontWeight: 800,
-                color: "var(--text-main)",
-                margin: "8px 0",
-              }}
-            >
+            <h2 className="text-[30px] sm:text-[42px] font-extrabold text-text-main my-2 leading-tight">
               {result.estimated_yield_tons_per_hectare}{" "}
-              <span style={{ fontSize: "20px", fontWeight: 600, color: "var(--primary-400)" }}>
+              <span className="text-[15px] sm:text-[20px] font-semibold text-primary-400">
                 tonnes / hectare
               </span>
             </h2>
 
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "12px",
-                fontSize: "13px",
-                color: "var(--text-muted)",
-                marginTop: "12px",
-              }}
-            >
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[12.5px] sm:text-[13px] text-text-muted mt-3">
               <span>Country: {result.area}</span>
               <span>•</span>
               <span>Crop: {result.item}</span>

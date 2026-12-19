@@ -54,20 +54,20 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="max-w-[1000px] mx-auto mt-5 grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(340px,1fr))] gap-8 items-center">
+    <div className="max-w-[1000px] mx-auto mt-2 sm:mt-5 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-center">
       <div className="text-left">
         <div className="inline-flex items-center gap-2 bg-primary-500/12 text-primary-500 text-[11.5px] md:text-[13px] font-semibold px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-full mb-3 border border-primary-500/20">
           <ShieldCheck size={14} />
           <span>Secure Smart Farming Portal</span>
         </div>
-        <h1 className="text-[36px] font-extrabold mb-4 leading-[1.2]">
+        <h1 className="text-[28px] sm:text-[32px] md:text-[36px] font-extrabold mb-3 sm:mb-4 leading-[1.2]">
           Welcome Back to <span className="text-primary-500">AgriAI</span>
         </h1>
-        <p className="text-text-muted text-[16px] mb-7 leading-[1.6]">
+        <p className="text-text-muted text-[14.5px] sm:text-[16px] mb-4 sm:mb-7 leading-[1.6]">
           Access your farm analytics, disease scanner history, live weather advisories, and AI recommendations.
         </p>
 
-        <div className="rounded-md overflow-hidden border border-border-theme shadow-[var(--shadow-md)]">
+        <div className="hidden md:block rounded-md overflow-hidden border border-border-theme shadow-[var(--shadow-md)]">
           <img
             src={heroImg}
             alt="AgriAI Farm"
@@ -76,11 +76,11 @@ export default function LoginPage() {
         </div>
       </div>
 
-      <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400 !p-9">
-        <h2 className="text-[24px] mb-2 text-left">
+      <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-md p-5 sm:p-7 md:p-9 transition-all duration-250 ease-out hover:border-primary-400">
+        <h2 className="text-[22px] sm:text-[24px] font-bold mb-1.5 sm:mb-2 text-left">
           Account Login
         </h2>
-        <p className="text-[14px] text-text-muted mb-6 text-left">
+        <p className="text-[13.5px] sm:text-[14px] text-text-muted mb-5 sm:mb-6 text-left">
           Enter your registered email and password to log in.
         </p>
 

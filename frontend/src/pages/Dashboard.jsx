@@ -147,7 +147,7 @@ export default function Dashboard() {
 
   return (
     <div className="flex flex-col gap-[22px] md:gap-9 max-w-[1240px] mx-auto pb-6">
-      <section className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md transition-all duration-250 ease-out hover:border-primary-400 !bg-[image:var(--hero-bg)] !border-[var(--hero-border)] p-4 md:p-9 !p-[22px_18px] md:!p-[36px_36px_32px] flex flex-col gap-3.5 md:gap-5 relative overflow-hidden">
+      <section className="bg-bg-card border shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md transition-all duration-250 ease-out hover:border-primary-400 !bg-[image:var(--hero-bg)] !border-[var(--hero-border)] p-[22px_18px] md:p-[36px_36px_32px] flex flex-col gap-3.5 md:gap-5 relative overflow-hidden">
         <div className="flex flex-col md:flex-row items-start justify-between gap-3.5 md:gap-5 flex-wrap">
           <div className="text-left">
             <div className="inline-flex items-center gap-2 bg-primary-500/12 text-primary-500 text-[11.5px] md:text-[13px] font-semibold px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-full mb-3 border border-primary-500/20">
@@ -184,7 +184,7 @@ export default function Dashboard() {
       </section>
 
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 md:gap-[18px]">
-        <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400 !p-[12px_10px] sm:!p-[14px_16px] md:!p-[20px_22px] flex items-center gap-2.5 sm:gap-3 md:gap-4 hover:-translate-y-0.5 hover:border-primary-500">
+        <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md transition-all duration-250 ease-out p-[12px_10px] sm:p-[14px_16px] md:p-[20px_22px] flex items-center gap-2.5 sm:gap-3 md:gap-4 hover:-translate-y-0.5 hover:border-primary-500">
           <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-sm flex items-center justify-center shrink-0 bg-primary-500/12 text-primary-500">
             <Activity size={22} className="w-[18px] h-[18px] sm:w-[22px] sm:h-[22px]" />
           </div>
@@ -196,7 +196,7 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400 !p-[12px_10px] sm:!p-[14px_16px] md:!p-[20px_22px] flex items-center gap-2.5 sm:gap-3 md:gap-4 hover:-translate-y-0.5 hover:border-primary-500">
+        <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md transition-all duration-250 ease-out p-[12px_10px] sm:p-[14px_16px] md:p-[20px_22px] flex items-center gap-2.5 sm:gap-3 md:gap-4 hover:-translate-y-0.5 hover:border-primary-500">
           <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-sm flex items-center justify-center shrink-0 bg-accent-blue/12 text-accent-blue">
             <Zap size={22} className="w-[18px] h-[18px] sm:w-[22px] sm:h-[22px]" />
           </div>
@@ -208,7 +208,7 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400 !p-[12px_10px] sm:!p-[14px_16px] md:!p-[20px_22px] flex items-center gap-2.5 sm:gap-3 md:gap-4 hover:-translate-y-0.5 hover:border-primary-500">
+        <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md transition-all duration-250 ease-out p-[12px_10px] sm:p-[14px_16px] md:p-[20px_22px] flex items-center gap-2.5 sm:gap-3 md:gap-4 hover:-translate-y-0.5 hover:border-primary-500">
           <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-sm flex items-center justify-center shrink-0 bg-purple-500/12 text-purple-500">
             <Cpu size={22} className="w-[18px] h-[18px] sm:w-[22px] sm:h-[22px]" />
           </div>
@@ -220,7 +220,7 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400 !p-[12px_10px] sm:!p-[14px_16px] md:!p-[20px_22px] flex items-center gap-2.5 sm:gap-3 md:gap-4 hover:-translate-y-0.5 hover:border-primary-500">
+        <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md transition-all duration-250 ease-out p-[12px_10px] sm:p-[14px_16px] md:p-[20px_22px] flex items-center gap-2.5 sm:gap-3 md:gap-4 hover:-translate-y-0.5 hover:border-primary-500">
           <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-sm flex items-center justify-center shrink-0 bg-accent-warning/12 text-accent-warning">
             <Globe2 size={22} className="w-[18px] h-[18px] sm:w-[22px] sm:h-[22px]" />
           </div>
@@ -233,7 +233,7 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <section className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400 !p-4 md:!p-[20px_24px] flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 md:gap-5 flex-wrap">
+      <section className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md transition-all duration-250 ease-out hover:border-primary-400 p-4 md:p-[20px_24px] flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 md:gap-5 flex-wrap">
         <div className="flex items-center gap-2 text-[14px] font-bold text-text-main">
           <Compass size={18} className="text-primary-500" />
           <span>{t("dashboard.quick_actions", "Quick Actions:")}</span>
@@ -316,7 +316,7 @@ export default function Dashboard() {
               <Link
                 key={tItem.to}
                 to={tItem.to}
-                className="group bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400 !p-[20px_18px] md:!p-[26px] h-full flex flex-col justify-between rounded-md no-underline text-inherit relative overflow-hidden hover:-translate-y-1 hover:border-primary-500 hover:shadow-[var(--shadow-lg)]"
+                className="group bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl transition-all duration-250 ease-out p-[20px_18px] md:p-[26px] h-full flex flex-col justify-between rounded-md no-underline text-inherit relative overflow-hidden hover:-translate-y-1 hover:border-primary-500 hover:shadow-[var(--shadow-lg)]"
               >
                 <div>
                   <div className="flex items-center justify-between mb-[18px]">

@@ -794,10 +794,7 @@ export default function MarketPrices() {
         </p>
       </div>
 
-      <div
-        className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400"
-        style={{ padding: "20px 22px", marginBottom: 24 }}
-      >
+      <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-md p-4 sm:p-5 md:p-6 transition-all duration-250 ease-out hover:border-primary-400 mb-5 sm:mb-6">
         <form onSubmit={handleSubmit}>
           <div
             style={{
@@ -886,26 +883,13 @@ export default function MarketPrices() {
             </div>
           </div>
 
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "flex-end",
-              marginTop: 18,
-            }}
-          >
+          <div className="flex justify-end mt-4 sm:mt-[18px]">
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px]"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full sm:w-auto sm:min-w-[180px] no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none min-h-[44px]"
               disabled={loading}
-              style={{
-                minWidth: 180,
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 8,
-              }}
             >
-              <RefreshCw size={15} className={loading ? "spin" : ""} />
+              <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
               {loading
                 ? t("market.predicting", "Predicting...")
                 : t("market.predict_btn", "Predict Prices")}
@@ -936,13 +920,7 @@ export default function MarketPrices() {
 
       {result && (
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-              gap: 14,
-            }}
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-3.5">
             <div
               className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400"
               style={{
@@ -1277,13 +1255,9 @@ export default function MarketPrices() {
                   </div>
                 )}
               </div>
-              <div style={{ overflowX: "auto" }}>
+              <div className="w-full overflow-x-auto">
                 <table
-                  style={{
-                    width: "100%",
-                    borderCollapse: "collapse",
-                    fontSize: 12.5,
-                  }}
+                  className="w-full min-w-[480px] border-collapse text-[12px] sm:text-[12.5px]"
                 >
                   <thead>
                     <tr

@@ -120,38 +120,16 @@ export default function Chatbot() {
       </div>
 
       <div
-        className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400"
-        style={{
-          padding: "0",
-          overflow: "hidden",
-          display: "flex",
-          flexDirection: "column",
-          height: "min(640px, calc(100vh - 200px))",
-          minHeight: "440px",
-        }}
+        className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-md transition-all duration-250 ease-out hover:border-primary-400 p-0 overflow-hidden flex flex-col h-[min(640px,calc(100dvh-180px))] min-h-[380px] sm:min-h-[440px]"
       >
         <div
-          style={{
-            padding: "12px 18px",
-            borderBottom: "1px solid var(--border-color)",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            background: "var(--bg-card)",
-          }}
+          className="px-3 py-2.5 sm:px-[18px] sm:py-3 border-b border-border-theme flex justify-between items-center gap-2 bg-bg-card"
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <div className="flex items-center gap-2 min-w-0">
             <span
-              style={{
-                width: "8px",
-                height: "8px",
-                borderRadius: "50%",
-                background: "var(--primary-500)",
-                display: "inline-block",
-                boxShadow: "0 0 8px var(--primary-500)",
-              }}
+              className="w-2 h-2 rounded-full bg-primary-500 inline-block shrink-0 shadow-[0_0_8px_var(--primary-500)]"
             />
-            <span style={{ fontSize: "13px", fontWeight: 600, color: "var(--text-main)" }}>
+            <span className="text-[12.5px] sm:text-[13px] font-semibold text-text-main truncate">
               {t("chatbot.badge", "AgriAI Expert Assistant")} ({activeLanguage})
             </span>
           </div>
@@ -159,27 +137,7 @@ export default function Chatbot() {
           {messages.length > 0 && (
             <button
               onClick={clearChat}
-              style={{
-                background: "transparent",
-                border: "1px solid var(--border-color)",
-                borderRadius: "var(--radius-sm)",
-                padding: "4px 10px",
-                fontSize: "12px",
-                color: "var(--text-muted)",
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                gap: "5px",
-                transition: "all 0.2s ease",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = "var(--accent-red, #ef4444)";
-                e.currentTarget.style.borderColor = "var(--accent-red, #ef4444)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = "var(--text-muted)";
-                e.currentTarget.style.borderColor = "var(--border-color)";
-              }}
+              className="shrink-0 bg-transparent border border-border-theme rounded-sm px-2.5 py-1 text-[11.5px] sm:text-[12px] text-text-muted cursor-pointer inline-flex items-center gap-1.5 transition-all duration-200 hover:text-accent-error hover:border-accent-error"
               title={t("chatbot.clear", "Clear Chat")}
             >
               <Trash2 size={12} />
@@ -189,15 +147,7 @@ export default function Chatbot() {
         </div>
 
         <div
-          style={{
-            flex: 1,
-            padding: "20px 16px",
-            overflowY: "auto",
-            display: "flex",
-            flexDirection: "column",
-            gap: "16px",
-            background: "var(--bg-app)",
-          }}
+          className="flex-1 px-3 py-4 sm:px-4 sm:py-5 overflow-y-auto flex flex-col gap-3.5 sm:gap-4 bg-bg-app"
         >
           {messages.length === 0 && (
             <div style={{ margin: "auto", textAlign: "center", maxWidth: "520px" }}>
@@ -271,46 +221,22 @@ export default function Chatbot() {
           {messages.map((m, i) => (
             <div
               key={i}
-              style={{
-                display: "flex",
-                gap: "12px",
-                justifyContent: m.role === "user" ? "flex-end" : "flex-start",
-                alignItems: "flex-start",
-              }}
+              className={`flex gap-2 sm:gap-3 items-start ${m.role === "user" ? "justify-end" : "justify-start"}`}
             >
               {m.role === "bot" && (
                 <div
-                  style={{
-                    width: "36px",
-                    height: "36px",
-                    borderRadius: "50%",
-                    background: "var(--primary-600)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "#ffffff",
-                    flexShrink: 0,
-                  }}
+                  className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-primary-600 flex items-center justify-center text-white shrink-0"
                 >
-                  <Bot size={20} />
+                  <Bot size={16} className="sm:w-5 sm:h-5" />
                 </div>
               )}
 
               <div
-                style={{
-                  maxWidth: "85%",
-                  padding: "14px 18px",
-                  borderRadius: m.role === "user" ? "18px 18px 4px 18px" : "18px 18px 18px 4px",
-                  background:
-                    m.role === "user"
-                      ? "linear-gradient(135deg, var(--primary-600) 0%, var(--primary-500) 100%)"
-                      : "var(--bg-input)",
-                  color: m.role === "user" ? "#ffffff" : "var(--text-main)",
-                  border: m.role === "user" ? "none" : "1px solid var(--border-color)",
-                  boxShadow: "var(--shadow-sm)",
-                  fontSize: "14.5px",
-                  lineHeight: 1.6,
-                }}
+                className={`max-w-[88%] sm:max-w-[85%] px-3 py-2.5 sm:px-[18px] sm:py-3.5 text-[14px] sm:text-[14.5px] leading-[1.6] shadow-[var(--shadow-sm)] ${
+                  m.role === "user"
+                    ? "rounded-[18px_18px_4px_18px] bg-gradient-to-br from-primary-600 to-primary-500 text-white border-0"
+                    : "rounded-[18px_18px_18px_4px] bg-bg-input text-text-main border border-border-theme"
+                }`}
               >
                 {m.role === "user" ? (
                   <div style={{ whiteSpace: "pre-wrap" }}>{m.text}</div>
@@ -352,19 +278,9 @@ export default function Chatbot() {
 
               {m.role === "user" && (
                 <div
-                  style={{
-                    width: "36px",
-                    height: "36px",
-                    borderRadius: "50%",
-                    background: "rgba(16, 185, 129, 0.2)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "var(--primary-400)",
-                    flexShrink: 0,
-                  }}
+                  className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-primary-500/20 flex items-center justify-center text-primary-400 shrink-0"
                 >
-                  <User size={20} />
+                  <User size={16} className="sm:w-5 sm:h-5" />
                 </div>
               )}
             </div>
@@ -462,15 +378,7 @@ export default function Chatbot() {
         )}
 
         <div
-          style={{
-            padding: "14px 16px",
-            background: "var(--bg-card)",
-            borderTop: "1px solid var(--border-color)",
-            display: "flex",
-            gap: "10px",
-            alignItems: "center",
-            width: "100%",
-          }}
+          className="px-2.5 py-2.5 sm:px-4 sm:py-3.5 bg-bg-card border-t border-border-theme flex gap-2 sm:gap-2.5 items-center w-full"
         >
           <input
             value={input}
@@ -480,30 +388,13 @@ export default function Chatbot() {
               "chatbot.placeholder",
               "Ask anything about farming, crops, fertilizer, pest control..."
             )}
-            style={{
-              flex: "1 1 0%",
-              minWidth: "0",
-              padding: "12px 16px",
-              background: "var(--bg-input)",
-              border: "1.5px solid var(--border-color)",
-              borderRadius: "var(--radius-full)",
-              color: "var(--text-main)",
-              fontSize: "14.5px",
-              outline: "none",
-            }}
+            className="flex-1 min-w-0 px-3.5 py-2.5 sm:px-4 sm:py-3 bg-bg-input border-[1.5px] border-border-theme rounded-full text-text-main text-[16px] sm:text-[14.5px] outline-none focus:border-primary-500"
           />
           <button
             onClick={() => sendMessage()}
             disabled={loading || !input.trim()}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px] !w-12 !min-w-12 !h-12 !min-h-12 !p-0 !rounded-full !shrink-0"
+            className="inline-flex items-center justify-center bg-gradient-to-br from-primary-600 to-primary-500 text-white border-0 rounded-full cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-11 h-11 sm:w-12 sm:h-12 shrink-0 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] active:translate-y-0 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none"
             aria-label={t("chatbot.send", "Send message")}
-            style={{
-              width: "48px",
-              height: "48px",
-              borderRadius: "50%",
-              padding: "0",
-              flexShrink: 0,
-            }}
           >
             <Send size={18} />
           </button>

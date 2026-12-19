@@ -69,18 +69,18 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="max-w-[1020px] mx-auto mt-5 grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(340px,1fr))] gap-8 items-center">
+    <div className="max-w-[1020px] mx-auto mt-2 sm:mt-5 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-center">
       <div className="text-left">
         <div className="inline-flex items-center gap-2 bg-primary-500/12 text-primary-500 text-[11.5px] md:text-[13px] font-semibold px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-full mb-3 border border-primary-500/20">
           <ShieldCheck size={14} />
           <span>Join 10,000+ Smart Farmers</span>
         </div>
-        <h1 className="text-[36px] font-extrabold mb-4 leading-[1.2]">
+        <h1 className="text-[28px] sm:text-[32px] md:text-[36px] font-extrabold mb-3 sm:mb-4 leading-[1.2]">
           Start Your AI Farming <br />
           <span className="text-primary-500">Journey Free</span>
         </h1>
 
-        <div className="flex flex-col gap-3.5 mb-7">
+        <div className="hidden sm:flex flex-col gap-3 mb-5 md:mb-7">
           {[
             "Instant AI leaf disease diagnosis with treatment recommendations.",
             "FAO dataset crop yield predictor & live weather advisory.",
@@ -88,7 +88,7 @@ export default function SignupPage() {
           ].map((benefit, idx) => (
             <div
               key={idx}
-              className="flex items-start gap-2.5 text-[15px] text-text-muted"
+              className="flex items-start gap-2.5 text-[14.5px] md:text-[15px] text-text-muted"
             >
               <CheckCircle2
                 size={20}
@@ -99,7 +99,7 @@ export default function SignupPage() {
           ))}
         </div>
 
-        <div className="rounded-md overflow-hidden border border-border-theme shadow-[var(--shadow-md)]">
+        <div className="hidden md:block rounded-md overflow-hidden border border-border-theme shadow-[var(--shadow-md)]">
           <img
             src={heroImg}
             alt="Smart Farming"
@@ -108,11 +108,11 @@ export default function SignupPage() {
         </div>
       </div>
 
-      <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400 !p-9">
-        <h2 className="text-[24px] mb-2 text-left">
+      <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-md p-5 sm:p-7 md:p-9 transition-all duration-250 ease-out hover:border-primary-400">
+        <h2 className="text-[22px] sm:text-[24px] font-bold mb-1.5 sm:mb-2 text-left">
           Create Free Account
         </h2>
-        <p className="text-[14px] text-text-muted mb-6 text-left">
+        <p className="text-[13.5px] sm:text-[14px] text-text-muted mb-5 sm:mb-6 text-left">
           Get instant access to all AgriAI prediction tools & smart advisories.
         </p>
 

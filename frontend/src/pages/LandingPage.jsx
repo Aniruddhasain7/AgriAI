@@ -149,23 +149,14 @@ export default function LandingPage() {
 
   return (
     <>
-      <div style={{ display: "flex", flexDirection: "column", gap: "56px" }}>
+      <div className="flex flex-col gap-8 sm:gap-10 md:gap-14">
         <section
-          className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md transition-all duration-250 ease-out hover:border-primary-400 !bg-[image:var(--hero-bg)] !border-[var(--hero-border)] p-4 md:p-9"
-          style={{
-            padding: "52px 36px",
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-            gap: "40px",
-            alignItems: "center",
-            position: "relative",
-            overflow: "hidden",
-          }}
+          className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-md sm:rounded-lg transition-all duration-250 ease-out hover:border-primary-400 !bg-[image:var(--hero-bg)] !border-[var(--hero-border)] p-5 sm:p-7 md:p-9 lg:px-9 lg:py-[52px] grid grid-cols-1 lg:grid-cols-2 gap-7 md:gap-10 items-center relative overflow-hidden"
         >
-          <div style={{ textAlign: "left" }}>
-            <div className="inline-flex items-center gap-2 bg-primary-500/12 text-primary-500 text-[11.5px] md:text-[13px] font-semibold px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-full mb-3 border border-primary-500/20">
-              <Sparkles size={14} />
-              <span>
+          <div className="text-left min-w-0">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-primary-500/12 text-primary-500 text-[11px] sm:text-[12px] md:text-[13px] font-semibold px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-full mb-3.5 md:mb-4 border border-primary-500/20 max-w-full">
+              <Sparkles size={14} className="shrink-0" />
+              <span className="truncate sm:whitespace-normal">
                 {t(
                   "landing.hero_badge",
                   "AI-Powered Smart Agriculture Platform",
@@ -173,193 +164,96 @@ export default function LandingPage() {
               </span>
             </div>
 
-            <h1
-              style={{
-                fontSize: "clamp(34px, 5vw, 52px)",
-                fontWeight: 800,
-                lineHeight: 1.15,
-                marginBottom: "20px",
-                letterSpacing: "-1.5px",
-              }}
-            >
+            <h1 className="text-[30px] sm:text-[40px] md:text-[48px] lg:text-[52px] font-extrabold leading-[1.15] mb-4 md:mb-5 tracking-[-1px] md:tracking-[-1.5px]">
               {t("landing.hero_title_prefix", "Smarter Farming with")} <br />
-              <span style={{ color: "var(--primary-500)" }}>
+              <span className="text-primary-500">
                 {t("landing.hero_title_highlight", "Artificial Intelligence")}
               </span>
             </h1>
 
-            <p
-              style={{
-                fontSize: "17px",
-                color: "var(--text-muted)",
-                marginBottom: "32px",
-                lineHeight: 1.65,
-              }}
-            >
+            <p className="text-[15px] sm:text-[16px] md:text-[17px] text-text-muted mb-6 md:mb-8 leading-[1.6] md:leading-[1.65]">
               {t(
                 "landing.hero_desc",
                 "AgriAI combines deep learning computer vision, random forest yield predictors, live meteorological forecasts, and interactive AI consultation to maximize crop yields.",
               )}
             </p>
 
-            <div
-              style={{
-                display: "flex",
-                gap: "16px",
-                flexWrap: "wrap",
-                alignItems: "center",
-              }}
-            >
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <button
                 onClick={handleGetStarted}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px]"
-                style={{
-                  width: "auto",
-                  padding: "14px 36px",
-                  fontSize: "16px",
-                  cursor: "pointer",
-                  border: "none",
-                }}
+                className="inline-flex items-center justify-center gap-2 px-6 sm:px-9 py-3.5 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] sm:text-[16px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full sm:w-auto no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none min-h-[44px]"
               >
                 <span>{t("landing.get_started", "Get Started Free")}</span>
                 <ArrowRight size={18} />
               </button>
             </div>
 
-            <div
-              style={{
-                display: "flex",
-                gap: "28px",
-                marginTop: "40px",
-                paddingTop: "24px",
-                borderTop: "1px solid var(--border-color)",
-              }}
-            >
-              <div>
-                <p
-                  style={{
-                    fontSize: "26px",
-                    fontWeight: 800,
-                    color: "var(--primary-500)",
-                  }}
-                >
+            <div className="grid grid-cols-3 gap-2.5 sm:flex sm:flex-wrap sm:items-stretch sm:gap-7 mt-7 sm:mt-10 pt-5 sm:pt-6 border-t border-border-theme">
+              <div className="min-w-0">
+                <p className="text-[20px] sm:text-[26px] font-extrabold text-primary-500 whitespace-nowrap leading-tight">
                   99.5%
                 </p>
-                <p style={{ fontSize: "13px", color: "var(--text-muted)" }}>
+                <p className="text-[11.5px] sm:text-[13px] text-text-muted mt-1 leading-snug">
                   {t("landing.stat_accuracy", "ML Accuracy")}
                 </p>
               </div>
-              <div
-                className="hidden md:block w-px bg-border-theme"
-              />
-              <div>
-                <p
-                  style={{
-                    fontSize: "26px",
-                    fontWeight: 800,
-                    color: "var(--accent-lime)",
-                  }}
-                >
+              <div className="hidden sm:block w-px bg-border-theme" />
+              <div className="min-w-0">
+                <p className="text-[20px] sm:text-[26px] font-extrabold text-accent-lime whitespace-nowrap leading-tight">
                   20k+
                 </p>
-                <p style={{ fontSize: "13px", color: "var(--text-muted)" }}>
+                <p className="text-[11.5px] sm:text-[13px] text-text-muted mt-1 leading-snug">
                   {t("landing.stat_dataset", "PlantVillage Dataset")}
                 </p>
               </div>
-              <div
-                className="hidden md:block w-px bg-border-theme"
-              />
-              <div>
-                <p
-                  style={{
-                    fontSize: "26px",
-                    fontWeight: 800,
-                    color: "#3b82f6",
-                  }}
-                >
+              <div className="hidden sm:block w-px bg-border-theme" />
+              <div className="min-w-0">
+                <p className="text-[20px] sm:text-[26px] font-extrabold text-accent-blue whitespace-nowrap leading-tight">
                   3 Lang
                 </p>
-                <p style={{ fontSize: "13px", color: "var(--text-muted)" }}>
+                <p className="text-[11.5px] sm:text-[13px] text-text-muted mt-1 leading-snug">
                   {t("landing.stat_lang", "Multilingual AI")}
                 </p>
               </div>
             </div>
           </div>
 
-          <div style={{ position: "relative" }}>
-            <div
-              style={{
-                position: "relative",
-                borderRadius: "var(--radius-lg)",
-                overflow: "hidden",
-                boxShadow: "0 20px 50px rgba(0, 0, 0, 0.45)",
-                border: "2px solid var(--border-color)",
-              }}
-            >
+          <div className="relative min-w-0">
+            <div className="relative rounded-md sm:rounded-lg overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.45)] border-2 border-border-theme">
               <img
                 src={heroImg}
                 alt="AgriAI Smart Agriculture"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  maxHeight: "440px",
-                  objectFit: "cover",
-                  display: "block",
-                }}
+                className="w-full h-[240px] sm:h-[320px] lg:h-[440px] object-cover block"
               />
               <div
+                className="absolute inset-0"
                 style={{
-                  position: "absolute",
-                  inset: 0,
                   background:
-                    "linear-gradient(180deg, transparent 50%, rgba(6, 21, 16, 0.85) 100%)",
+                    "linear-gradient(180deg, transparent 45%, rgba(6, 21, 16, 0.85) 100%)",
                 }}
               />
 
               <div
+                className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 p-3 sm:p-4 rounded-sm sm:rounded-md flex items-center gap-3 sm:gap-3.5 text-left"
                 style={{
-                  position: "absolute",
-                  bottom: "20px",
-                  left: "20px",
-                  right: "20px",
                   background: "rgba(15, 41, 32, 0.85)",
                   backdropFilter: "blur(12px)",
                   border: "1px solid rgba(16, 185, 129, 0.3)",
-                  padding: "16px",
-                  borderRadius: "var(--radius-md)",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "14px",
-                  textAlign: "left",
                 }}
               >
                 <img
                   src={logoImg}
                   alt="AgriAI Logo"
-                  style={{
-                    width: "42px",
-                    height: "42px",
-                    objectFit: "contain",
-                    filter: "drop-shadow(0 4px 10px rgba(16, 185, 129, 0.3))",
-                    flexShrink: 0,
-                  }}
+                  className="w-9 h-9 sm:w-[42px] sm:h-[42px] object-contain shrink-0 drop-shadow-[0_4px_10px_rgba(16,185,129,0.3)]"
                 />
-                <div>
-                  <p
-                    style={{
-                      fontSize: "15px",
-                      fontWeight: 700,
-                      color: "#ffffff",
-                    }}
-                  >
+                <div className="min-w-0">
+                  <p className="text-[13.5px] sm:text-[15px] font-bold text-white leading-snug">
                     {t(
                       "landing.hero_banner_title",
                       "AgriAI Precision Platform",
                     )}
                   </p>
-                  <p
-                    style={{ fontSize: "12.5px", color: "var(--primary-400)" }}
-                  >
+                  <p className="text-[11.5px] sm:text-[12.5px] text-primary-400 leading-snug">
                     {t(
                       "landing.hero_banner_sub",
                       "Real-Time Field Intelligence & Advisory",
@@ -372,16 +266,14 @@ export default function LandingPage() {
         </section>
 
         <section>
-          <div style={{ textAlign: "left", marginBottom: "28px" }}>
-            <h2
-              style={{ fontSize: "28px", fontWeight: 800, marginBottom: "8px" }}
-            >
+          <div className="text-left mb-5 sm:mb-7 px-1 sm:px-0">
+            <h2 className="text-[22px] sm:text-[26px] md:text-[28px] font-extrabold mb-1.5 sm:mb-2 leading-tight">
               {t(
                 "landing.highlights_title",
                 "Platform Details & Core Intelligence",
               )}
             </h2>
-            <p style={{ color: "var(--text-muted)", fontSize: "16px" }}>
+            <p className="text-text-muted text-[14px] sm:text-[15.5px] md:text-[16px]">
               {t(
                 "landing.highlights_sub",
                 "Explore how artificial intelligence optimizes every phase of agricultural decision making.",
@@ -389,82 +281,28 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-              gap: "24px",
-            }}
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-6">
             {highlights.map((h, idx) => {
               const Icon = h.icon;
               return (
                 <div
                   key={idx}
-                  className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400"
-                  style={{
-                    textAlign: "left",
-                    padding: "28px",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                  }}
+                  className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-md p-5 sm:p-6 md:p-7 transition-all duration-250 ease-out hover:border-primary-400 text-left flex flex-col justify-between"
                 >
                   <div>
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        marginBottom: "16px",
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: "44px",
-                          height: "44px",
-                          borderRadius: "var(--radius-sm)",
-                          background: "rgba(16, 185, 129, 0.12)",
-                          border: "1px solid rgba(16, 185, 129, 0.2)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          color: "var(--primary-500)",
-                        }}
-                      >
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-sm bg-primary-500/12 border border-primary-500/20 flex items-center justify-center text-primary-500 shrink-0">
                         <Icon size={22} />
                       </div>
-                      <span
-                        style={{
-                          fontSize: "11.5px",
-                          fontWeight: 700,
-                          padding: "3px 8px",
-                          borderRadius: "var(--radius-full)",
-                          background: "var(--bg-input)",
-                          border: "1px solid var(--border-color)",
-                          color: "var(--primary-400)",
-                        }}
-                      >
+                      <span className="text-[11px] sm:text-[11.5px] font-bold px-2 py-0.5 sm:px-2.5 rounded-full bg-bg-input border border-border-theme text-primary-400 text-right leading-tight">
                         {h.badge}
                       </span>
                     </div>
 
-                    <h3
-                      style={{
-                        fontSize: "19px",
-                        fontWeight: 700,
-                        marginBottom: "8px",
-                      }}
-                    >
+                    <h3 className="text-[17px] sm:text-[18.5px] font-bold mb-2 leading-snug">
                       {h.title}
                     </h3>
-                    <p
-                      style={{
-                        fontSize: "14px",
-                        color: "var(--text-muted)",
-                        lineHeight: 1.55,
-                      }}
-                    >
+                    <p className="text-[13.5px] sm:text-[14px] text-text-muted leading-[1.55]">
                       {h.desc}
                     </p>
                   </div>
@@ -474,20 +312,18 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="how-it-works" style={{ textAlign: "center" }}>
-          <div style={{ maxWidth: "600px", margin: "0 auto 36px" }}>
-            <div className="inline-flex items-center gap-2 bg-primary-500/12 text-primary-500 text-[11.5px] md:text-[13px] font-semibold px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-full mb-3 border border-primary-500/20" style={{ margin: "0 auto 12px" }}>
+        <section id="how-it-works" className="text-center">
+          <div className="max-w-[600px] mx-auto mb-6 sm:mb-9 px-1 sm:px-0">
+            <div className="inline-flex items-center gap-2 bg-primary-500/12 text-primary-500 text-[11.5px] md:text-[13px] font-semibold px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-full mb-3 border border-primary-500/20 mx-auto">
               <ShieldCheck size={14} />
               <span>
                 {t("landing.workflow_badge", "Simple 3-Step Process")}
               </span>
             </div>
-            <h2
-              style={{ fontSize: "32px", fontWeight: 800, marginBottom: "8px" }}
-            >
+            <h2 className="text-[24px] sm:text-[28px] md:text-[32px] font-extrabold mb-2 leading-tight">
               {t("landing.workflow_title", "How AgriAI Works")}
             </h2>
-            <p style={{ color: "var(--text-muted)", fontSize: "16px" }}>
+            <p className="text-text-muted text-[14px] sm:text-[15.5px] md:text-[16px]">
               {t(
                 "landing.workflow_sub",
                 "From diagnosis to harvest predictions, get actionable agricultural guidance in seconds.",
@@ -495,78 +331,28 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-              gap: "24px",
-            }}
-          >
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
             {steps.map((s, idx) => {
               const Icon = s.icon;
               return (
                 <div
                   key={idx}
-                  className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400"
-                  style={{
-                    textAlign: "left",
-                    padding: "32px",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                  }}
+                  className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-md p-5 sm:p-6 md:p-8 transition-all duration-250 ease-out hover:border-primary-400 text-left flex flex-col justify-between"
                 >
                   <div>
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        marginBottom: "20px",
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: "44px",
-                          height: "44px",
-                          borderRadius: "var(--radius-sm)",
-                          background: "rgba(16, 185, 129, 0.12)",
-                          color: "var(--primary-500)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                        }}
-                      >
+                    <div className="flex items-center justify-between mb-4 sm:mb-5">
+                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-sm bg-primary-500/12 text-primary-500 flex items-center justify-center shrink-0">
                         <Icon size={22} />
                       </div>
-                      <span
-                        style={{
-                          fontSize: "24px",
-                          fontWeight: 800,
-                          color: "var(--primary-500)",
-                          opacity: 0.5,
-                        }}
-                      >
+                      <span className="text-[22px] sm:text-[24px] font-extrabold text-primary-500 opacity-50">
                         {s.step}
                       </span>
                     </div>
 
-                    <h3
-                      style={{
-                        fontSize: "20px",
-                        fontWeight: 700,
-                        marginBottom: "8px",
-                      }}
-                    >
+                    <h3 className="text-[18px] sm:text-[20px] font-bold mb-2 leading-snug">
                       {s.title}
                     </h3>
-                    <p
-                      style={{
-                        fontSize: "14px",
-                        color: "var(--text-muted)",
-                        lineHeight: 1.6,
-                      }}
-                    >
+                    <p className="text-[13.5px] sm:text-[14px] text-text-muted leading-[1.6]">
                       {s.desc}
                     </p>
                   </div>
@@ -577,37 +363,20 @@ export default function LandingPage() {
         </section>
 
         <section
-          className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md transition-all duration-250 ease-out hover:border-primary-400 !bg-[image:var(--hero-bg)] !border-[var(--hero-border)] p-4 md:p-9"
-          style={{
-            padding: "48px 32px",
-            textAlign: "center",
-            border: "1px solid var(--primary-500)",
-          }}
+          className="bg-bg-card border shadow-[var(--shadow-md)] backdrop-blur-xl rounded-md transition-all duration-250 ease-out hover:border-primary-400 !bg-[image:var(--hero-bg)] !border-[var(--hero-border)] p-6 sm:p-9 md:p-12 text-center"
         >
-          <div style={{ maxWidth: "600px", margin: "0 auto" }}>
+          <div className="max-w-[600px] mx-auto">
             <Award
-              size={36}
-              style={{ color: "var(--primary-500)", marginBottom: "16px" }}
+              size={34}
+              className="text-primary-500 mb-3.5 sm:mb-4"
             />
-            <h2
-              style={{
-                fontSize: "32px",
-                fontWeight: 800,
-                marginBottom: "12px",
-              }}
-            >
+            <h2 className="text-[24px] sm:text-[28px] md:text-[32px] font-extrabold mb-3 leading-tight">
               {t(
                 "landing.cta_heading",
                 "Ready to Transform Your Harvest Yields?",
               )}
             </h2>
-            <p
-              style={{
-                fontSize: "16px",
-                color: "var(--text-muted)",
-                marginBottom: "28px",
-              }}
-            >
+            <p className="text-[14px] sm:text-[15.5px] md:text-[16px] text-text-muted mb-6 sm:mb-7 leading-relaxed">
               {t(
                 "landing.cta_desc",
                 "Join thousands of farmers using artificial intelligence to optimize field health and decision making.",
@@ -616,15 +385,7 @@ export default function LandingPage() {
 
             <button
               onClick={handleGetStarted}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px]"
-              style={{
-                width: "auto",
-                padding: "14px 36px",
-                fontSize: "16px",
-                margin: "0 auto",
-                cursor: "pointer",
-                border: "none",
-              }}
+              className="inline-flex items-center justify-center gap-2 px-6 sm:px-9 py-3.5 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] sm:text-[16px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full sm:w-auto mx-auto no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none min-h-[44px]"
             >
               <span>{t("landing.cta_btn", "Get Started Free Now")}</span>
               <ArrowRight size={18} />
@@ -860,12 +621,6 @@ export default function LandingPage() {
                     </span>
                   </>
                 )}
-                {activeModal === "security" && (
-                  <>
-                    <Lock size={20} />
-                    <span>{t("footer.security", "Security")}</span>
-                  </>
-                )}
                 {activeModal === "data" && (
                   <>
                     <FileText size={20} />
@@ -937,33 +692,6 @@ export default function LandingPage() {
                     Core diagnostics (disease scanner, yield estimates, weather
                     advisory, and multilingual chat) remain accessible to
                     independent smallholder farmers worldwide.
-                  </p>
-                </>
-              )}
-
-              {activeModal === "security" && (
-                <>
-                  <p>
-                    AgriAI is built with a modern React frontend and a Python
-                    Flask backend, designed for fast inference and reliable
-                    agricultural recommendations.
-                  </p>
-                  <h4>Machine Learning Models</h4>
-                  <p>
-                    Our plant disease detector utilizes Convolutional Neural
-                    Networks (CNNs) trained on verified crop leaf datasets for
-                    accurate pathogen identification.
-                  </p>
-                  <h4>Backend &amp; Data Security</h4>
-                  <p>
-                    All requests between the frontend interface and backend APIs
-                    are processed securely with input sanitization and safe file
-                    handling.
-                  </p>
-                  <h4>Weather Telemetry</h4>
-                  <p>
-                    Real-time meteorological forecasts are synchronized with
-                    reliable Open-Meteo APIs to deliver timely field updates.
                   </p>
                 </>
               )}

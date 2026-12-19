@@ -45,19 +45,19 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-[100] bg-bg-nav backdrop-blur-xl border-b border-border-theme">
-      <div className="max-w-[1240px] mx-auto px-5 py-3 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-4">
+      <div className="max-w-[1240px] mx-auto px-3.5 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
           <Link
             to={isAuthenticated ? "/dashboard" : "/"}
             onClick={() => setMobileOpen(false)}
-            className="no-underline inline-flex items-center gap-2 shrink-0"
+            className="no-underline inline-flex items-center gap-1.5 sm:gap-2 shrink-0"
           >
             <img
               src={logoImg}
               alt="AgriAI Logo"
-              className="w-[34px] h-[34px] object-contain drop-shadow-[0_3px_8px_rgba(16,185,129,0.28)] shrink-0"
+              className="w-[30px] h-[30px] sm:w-[34px] sm:h-[34px] object-contain drop-shadow-[0_3px_8px_rgba(16,185,129,0.28)] shrink-0"
             />
-            <span className="font-heading font-extrabold text-[22px] tracking-[-0.5px] text-text-main">
+            <span className="font-heading font-extrabold text-[19px] sm:text-[22px] tracking-[-0.5px] text-text-main">
               Agri<span className="text-primary-500">AI</span>
             </span>
           </Link>
@@ -89,7 +89,7 @@ export default function Navbar() {
           )}
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <LanguageSwitcher />
           <ThemeToggle />
 
@@ -153,7 +153,7 @@ export default function Navbar() {
               <Link
                 to="/dashboard"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px] !justify-start !px-4 !py-3"
+                className="inline-flex items-center justify-start gap-2 px-4 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] max-md:min-h-[44px]"
               >
                 <LayoutDashboard size={18} />
                 <span>{t("nav.go_dashboard", "Go to Dashboard")}</span>

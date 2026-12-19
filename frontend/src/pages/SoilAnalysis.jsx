@@ -67,13 +67,7 @@ export default function SoilAnalysis() {
 
       <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400">
         <form onSubmit={handleSubmit}>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: "20px",
-            }}
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-0">
             <div className="flex flex-col gap-2 mb-5 text-left">
               <label className="text-[14px] font-semibold text-text-main flex items-center gap-1.5 [&_svg]:text-primary-500 [&_svg]:shrink-0">
                 <Layers size={16} style={{ color: "var(--primary-500)" }} />
@@ -183,15 +177,7 @@ export default function SoilAnalysis() {
               {result.recommendations.map((tip, i) => (
                 <div
                   key={i}
-                  style={{
-                    display: "flex",
-                    alignItems: "flex-start",
-                    gap: "12px",
-                    padding: "16px",
-                    borderRadius: "var(--radius-sm)",
-                    background: "var(--bg-input)",
-                    border: "1px solid var(--border-color)",
-                  }}
+                  className="flex items-start gap-3 p-3.5 sm:p-4 rounded-sm bg-bg-input border border-border-theme"
                 >
                   <CheckCircle size={20} style={{ color: "var(--primary-500)", flexShrink: 0 }} />
                   <p style={{ fontSize: "14.5px", color: "var(--text-main)", lineHeight: 1.5 }}>

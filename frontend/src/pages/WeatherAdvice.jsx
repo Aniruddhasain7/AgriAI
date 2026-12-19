@@ -188,14 +188,7 @@ export default function WeatherAdvice() {
           <Calendar size={18} style={{ color: "var(--primary-500)" }} />
           {t("weather.forecast_3day", "3-Day Farm Forecast")}
         </h3>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 150px), 1fr))",
-            gap: "12px",
-            marginBottom: "28px",
-          }}
-        >
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 mb-6 sm:mb-7">
           {days.map((dateStr, idx) => {
             const maxT = forecast.temperature_2m_max?.[idx] ?? "--";
             const minT = forecast.temperature_2m_min?.[idx] ?? "--";
@@ -380,19 +373,8 @@ export default function WeatherAdvice() {
 
             <button
               onClick={fetchCurrentLocation}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px]"
+              className="inline-flex items-center justify-center gap-2 px-5 h-[46px] bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full sm:w-auto shrink-0 whitespace-nowrap no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none"
               disabled={loading}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "8px",
-                whiteSpace: "nowrap",
-                padding: "0 22px",
-                height: "46px",
-                flex: "0 0 auto",
-                width: "auto",
-              }}
             >
               {loading ? (
                 <>
@@ -499,14 +481,7 @@ export default function WeatherAdvice() {
               {t("weather.current_weather", "Current Live Conditions")}
             </h3>
 
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 140px), 1fr))",
-                gap: "14px",
-                marginBottom: "28px",
-              }}
-            >
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5 mb-6 sm:mb-7">
               <div
                 style={{
                   background: "var(--bg-input)",
