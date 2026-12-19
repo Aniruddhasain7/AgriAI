@@ -2,7 +2,6 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   LayoutDashboard,
-  Sprout,
   LogIn,
   UserPlus,
   LogOut,
@@ -14,6 +13,7 @@ import {
 import { useState } from "react";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
+import logoImg from "../assets/logo.png";
 
 const getStoredUser = () => {
   try {
@@ -78,23 +78,17 @@ export default function Navbar() {
               flexShrink: 0,
             }}
           >
-            <div
+            <img
+              src={logoImg}
+              alt="AgriAI Logo"
               style={{
                 width: "34px",
                 height: "34px",
-                borderRadius: "10px",
-                background:
-                  "linear-gradient(135deg, var(--primary-600) 0%, var(--primary-500) 100%)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "#ffffff",
-                boxShadow: "0 4px 12px rgba(16, 185, 129, 0.3)",
+                objectFit: "contain",
+                filter: "drop-shadow(0 3px 8px rgba(16, 185, 129, 0.28))",
                 flexShrink: 0,
               }}
-            >
-              <Sprout size={20} />
-            </div>
+            />
             <span
               style={{
                 fontFamily: "Outfit, system-ui, sans-serif",

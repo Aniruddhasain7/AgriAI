@@ -6,7 +6,6 @@ import {
   TrendingUp,
   CloudSun,
   Bot,
-  Sprout,
   ArrowRight,
   ArrowUp,
   Sparkles,
@@ -25,6 +24,7 @@ import {
   Share2,
 } from "lucide-react";
 import heroImg from "../assets/hero.jpg";
+import logoImg from "../assets/logo.png";
 
 export default function LandingPage() {
   const { t } = useTranslation();
@@ -329,21 +329,17 @@ export default function LandingPage() {
                   textAlign: "left",
                 }}
               >
-                <div
+                <img
+                  src={logoImg}
+                  alt="AgriAI Logo"
                   style={{
                     width: "42px",
                     height: "42px",
-                    borderRadius: "10px",
-                    background: "var(--primary-600)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "#ffffff",
+                    objectFit: "contain",
+                    filter: "drop-shadow(0 4px 10px rgba(16, 185, 129, 0.3))",
                     flexShrink: 0,
                   }}
-                >
-                  <Sprout size={24} />
-                </div>
+                />
                 <div>
                   <p
                     style={{
@@ -638,9 +634,11 @@ export default function LandingPage() {
           <div className="footer-main-grid">
             <div className="footer-col footer-brand-col">
               <Link to="/" className="footer-brand-logo" onClick={scrollToTop}>
-                <div className="footer-logo-icon">
-                  <Sprout size={22} />
-                </div>
+                <img
+                  src={logoImg}
+                  alt="AgriAI Logo"
+                  className="footer-logo-icon"
+                />
                 <span className="footer-logo-text">
                   Agri<span>AI</span>
                 </span>

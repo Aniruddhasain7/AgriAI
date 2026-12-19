@@ -1077,17 +1077,9 @@ h6 {
 .footer-logo-icon {
   width: 36px;
   height: 36px;
-  border-radius: 9px;
-  background: linear-gradient(
-    135deg,
-    var(--primary-600) 0%,
-    var(--primary-500) 100%
-  );
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(16, 185, 129, 0.25));
 }
 
 .footer-logo-text {
