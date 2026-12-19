@@ -117,8 +117,17 @@ def create_app():
     @app.route("/api/predictions/history", methods=["GET"])
     def get_predictions_history():
         tool_type = request.args.get("tool", "")
+        auth_header = request.headers.get("Authorization", "")
+        user_id = None
+        if auth_header.startswith("Bearer agriai_token_"):
+            try:
+                user_id = int(auth_header.replace("Bearer agriai_token_", "").strip())
+            except (ValueError, TypeError):
+                user_id = None
         try:
             query = PredictionHistory.query
+            if user_id is not None:
+                query = query.filter_by(user_id=user_id)
             if tool_type:
                 query = query.filter_by(tool_type=tool_type)
             logs = query.order_by(PredictionHistory.created_at.desc()).limit(20).all()

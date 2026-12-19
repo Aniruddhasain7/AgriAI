@@ -190,8 +190,17 @@ def predict_disease():
     if not allowed_file(file.filename):
         return jsonify({"error": f"Unsupported file type. Allowed: {ALLOWED_EXTENSIONS}"}), 400
 
-    filename = secure_filename(file.filename)
+    filename = secure_filename(file.filename) or "leaf_image.jpg"
     image_bytes = file.read()
+
+    if not image_bytes:
+        return jsonify({"error": "Uploaded file is empty."}), 400
+
+    try:
+        with Image.open(io.BytesIO(image_bytes)) as test_img:
+            test_img.verify()
+    except Exception:
+        return jsonify({"error": "Invalid or corrupted image file. Please upload a valid PNG, JPG, JPEG, or WEBP image."}), 400
 
     if _tflite_interpreter is not None:
         try:

@@ -24,14 +24,14 @@
 
 ## 🌟 Core Features
 
-- **🍃 AI Leaf Disease Detection** — Upload a leaf photo or capture one live using the webcam scanner to classify 15 plant conditions across Bell Pepper, Potato, and Tomato. Powered by a custom Deep CNN exported to TensorFlow Lite (`disease_model.tflite`) and executed via LiteRT (`ai-edge-litert`) for lightweight inference. Returns the top diagnosis, confidence score, top-3 ranked predictions, and treatment guidance, while persisting scan history per user in PostgreSQL (`DiseaseHistory`).
-- **🌾 Crop Yield Prediction** — Estimates expected harvest yield in tonnes per hectare for 10 staple crops using a Scikit-Learn Random Forest Regressor (`yield_model.joblib`) trained on historical FAO datasets. Takes country/region, crop type, year, average rainfall, pesticide usage, and average temperature as inputs, and logs predictions for later review.
-- **🌱 AI Crop Recommendation** — Predicts the best-suited crop along with the top-3 ranked alternatives and probability scores using a Scikit-Learn Random Forest Classifier (`crop_model.joblib`). Analyzes soil macronutrients (N, P, K), pH level, temperature, humidity, and rainfall to help farmers pick high-viability crops for their field conditions.
-- **🧪 Soil Nutrient & pH Analyzer** — Evaluates lab soil test inputs (Nitrogen, Phosphorus, Potassium, and pH) through a rule-based chemistry balancing engine. Flags deficiencies or imbalances and provides targeted dosage/application recommendations for fertilizers (urea, SSP/DAP, MOP) and pH amendments (lime for acidic soil, gypsum for alkaline soil).
-- **☀️ Weather & Spraying Advisory** — Integrates live meteorological data and a 3-day forecast from the Open-Meteo API, supporting both automatic GPS detection and manual location search. Computes a spraying window status (`Optimal`, `Marginal`, or `Avoid`) alongside practical field advisories to help time pesticide and fertilizer application.
-- **📈 Mandi Market Price Forecasting** — Predicts APMC mandi prices (`₹/quintal`) across 100+ Indian agricultural commodities over selectable 7, 14, or 30-day horizons using a Random Forest Regressor (`market_forecast_model.joblib`) and `market_metadata.json`. Features commodity/mandi filtering, interactive charts (7-day carousel and full-horizon view), confidence ranges, peak-price windows, a daily breakdown table, and actionable `HOLD` / `SELL NOW` / `MONITOR MARKET` selling advice.
-- **💬 Multilingual AI Chatbot** — Provides a conversational farming assistant powered by the Groq AI API (`openai/gpt-oss-120b` with automatic `openai/gpt-oss-20b` fallback). Answers agronomy, pest, soil, and market questions with Markdown-formatted responses in English, Hindi (हिंदी), and Bengali (বাংলা).
-- **🛡️ Auth, History & Adaptive UI** — Includes user registration and login with PBKDF2 password hashing and Bearer token authentication, centralized PostgreSQL logging for disease scans and prediction history (filterable by tool via `/api/predictions/history`), full EN/HI/BN interface localization (`i18next`), and a responsive glassmorphic Light/Dark mode UI.
+- **🍃 AI Leaf Disease Detection** — Upload or capture a leaf photo to classify 15 conditions across Bell Pepper, Potato, and Tomato using a custom Deep CNN (`disease_model.tflite` via LiteRT), with confidence scores, top-3 predictions, treatment tips, and scan history.
+- **🌾 Crop Yield Prediction** — Estimates harvest yield (tonnes/ha) for 10 staple crops using a Random Forest Regressor (`yield_model.joblib`) trained on FAO data.
+- **🌱 AI Crop Recommendation** — Recommends the best-suited crop and top-3 alternatives using a Random Forest Classifier (`crop_model.joblib`) based on N-P-K, pH, temperature, humidity, and rainfall.
+- **🧪 Soil Nutrient & pH Analyzer** — Evaluates N-P-K and pH test inputs with a rule-based engine to suggest targeted fertilizer and amendment (lime/gypsum) dosages.
+- **☀️ Weather & Spraying Advisory** — Pulls live weather and a 3-day forecast from Open-Meteo (GPS or search) and rates spraying windows (`Optimal`, `Marginal`, or `Avoid`).
+- **📈 Mandi Market Price Forecasting** — Forecasts 7, 14, or 30-day APMC mandi prices (`₹/quintal`) for 100+ commodities via `market_forecast_model.joblib`, with interactive charts, peak-price windows, and `HOLD` / `SELL NOW` / `MONITOR MARKET` advice.
+- **💬 Multilingual AI Chatbot** — Conversational farming assistant powered by Groq AI (`openai/gpt-oss-120b` / `20b` fallback) supporting English, Hindi (हिंदी), and Bengali (বাংলা).
+- **🛡️ Auth, History & Adaptive UI** — PBKDF2 authentication with Bearer tokens, PostgreSQL prediction/scan history, EN/HI/BN localization (`i18next`), and Light/Dark mode.
 
 ---
 
@@ -117,11 +117,11 @@ graph TB
 
 ### 🏢 3-Tier Layer Breakdown
 
-| Tier | Layer | Deployment Environment | Key Technologies | Core Responsibilities |
-| :--: | :-- | :-- | :-- | :-- |
-| **Tier 1** | **Presentation Tier** _(Client Layer)_ | Vercel Static Cloud | React 19, Vite 8, React Router DOM, Lucide React, Vanilla CSS3 (Glassmorphism), i18next / react-i18next | Renders the responsive SPA with Light/Dark mode and EN/HI/BN localization, handles camera capture and image uploads for leaf scanning, displays interactive price forecast charts and advisories, and communicates with the backend via a Bearer-authenticated REST API client (`client.js`). |
-| **Tier 2** | **Application Tier** _(Business & AI Logic Layer)_ | Render Web Service (Docker — Python 3.11.9-slim) | Flask 3, Gunicorn WSGI, LiteRT (`ai-edge-litert`), Scikit-Learn, Joblib, NumPy & Pandas, Groq AI API (`gpt-oss-120b` / `20b`), Open-Meteo API | Serves the RESTful API gateway with PBKDF2 password hashing and token-based auth, executes local ML inference (`.tflite` CNN disease detection, Random Forest crop recommendation, yield prediction, and 7/14/30-day mandi price forecasting), runs rule-based soil N-P-K/pH balancing, fetches live 3-day weather and spraying advisories, and powers the multilingual AI chatbot. |
-| **Tier 3** | **Data Tier** _(Persistence & Model Storage Layer)_ | Neon Serverless PostgreSQL Cloud + Container Disk | PostgreSQL RDBMS, Flask-SQLAlchemy ORM, `psycopg2-binary`, Serialized Artifacts (`.tflite`, `.joblib`, `.json`) | Persists user accounts, disease scan records, and prediction logs (`User`, `DiseaseHistory`, `PredictionHistory`) via SQLAlchemy ORM, and stores trained model artifacts (`disease_model.tflite`, `crop_model.joblib`, `yield_model.joblib`, `market_forecast_model.joblib`) along with class labels (`class_indices.json`) and market metadata (`market_metadata.json`). |
+| Tier | Layer | Deployment Environment | Overview |
+| :--: | :-- | :-- | :-- |
+| **Tier 1** | **Presentation Tier** _(Client Layer)_ | Vercel Static Cloud | Responsive React 19 / Vite SPA with EN/HI/BN localization, camera leaf scanning, interactive charts, and REST API client. |
+| **Tier 2** | **Application Tier** _(Business & AI Logic Layer)_ | Render Web Service (Docker — Python 3.11.9-slim) | Flask REST API with PBKDF2 auth, ML inference (LiteRT & Scikit-Learn), soil balancer, weather advisories, and Groq AI chatbot. |
+| **Tier 3** | **Data Tier** _(Persistence & Model Storage Layer)_ | Neon Serverless PostgreSQL + Container Disk | PostgreSQL via SQLAlchemy ORM for users and logs, plus serialized ML models (`.tflite`, `.joblib`) and metadata. |
 
 ---
 

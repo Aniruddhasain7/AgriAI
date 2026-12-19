@@ -60,13 +60,13 @@ class DiseaseHistory(db.Model):
         super().__init__(**kwargs)
         if user_id is not None:
             self.user_id = user_id
-        if filename:
+        if filename is not None:
             self.filename = filename
-        if prediction:
+        if prediction is not None:
             self.prediction = prediction
-        if confidence_percent:
+        if confidence_percent is not None:
             self.confidence_percent = confidence_percent
-        if recommended_action:
+        if recommended_action is not None:
             self.recommended_action = recommended_action
 
     def to_dict(self):
@@ -95,11 +95,11 @@ class PredictionHistory(db.Model):
         super().__init__(**kwargs)
         if user_id is not None:
             self.user_id = user_id
-        if tool_type:
+        if tool_type is not None:
             self.tool_type = tool_type
-        if input_data:
+        if input_data is not None:
             self.input_data = input_data
-        if result_data:
+        if result_data is not None:
             self.result_data = result_data
 
     def to_dict(self):

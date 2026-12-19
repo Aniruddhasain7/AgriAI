@@ -58,13 +58,18 @@ def predict_yield():
         return jsonify({"error": "year must be an integer; rainfall_mm, pesticides_tonnes, avg_temp must be numbers."}), 400
 
     if _model is not None:
-        row = pd.DataFrame([{
-            "Area": area, "Item": item, "Year": year,
-            "average_rain_fall_mm_per_year": rainfall,
-            "pesticides_tonnes": pesticides, "avg_temp": temp,
-        }])
-        per_hectare = round(float(_model.predict(row)[0]), 4)
-        source = "ml_model"
+        try:
+            row = pd.DataFrame([{
+                "Area": area, "Item": item, "Year": year,
+                "average_rain_fall_mm_per_year": rainfall,
+                "pesticides_tonnes": pesticides, "avg_temp": temp,
+            }])
+            per_hectare = round(float(_model.predict(row)[0]), 4)
+            source = "ml_model"
+        except Exception as pred_err:
+            print("Error during ML yield prediction, using fallback:", pred_err)
+            per_hectare = formula_fallback(rainfall, pesticides, temp)
+            source = "formula_fallback"
     else:
         per_hectare = formula_fallback(rainfall, pesticides, temp)
         source = "formula_fallback"

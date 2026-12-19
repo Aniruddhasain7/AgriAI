@@ -32,6 +32,8 @@ function BarChart({
 }) {
   const { t } = useTranslation();
   const [tooltip, setTooltip] = useState(null);
+  const [internalSlide, setInternalSlide] = useState(0);
+  const [internalMode, setInternalMode] = useState("carousel");
 
   if (!data || data.length === 0) return null;
 
@@ -39,8 +41,6 @@ function BarChart({
   const isMultiSlide = data.length > SLIDE_SIZE;
   const totalSlides = Math.ceil(data.length / SLIDE_SIZE);
 
-  const [internalSlide, setInternalSlide] = useState(0);
-  const [internalMode, setInternalMode] = useState("carousel");
   const curSlide = setActiveSlide ? activeSlide : internalSlide;
   const setCurSlide = setActiveSlide || setInternalSlide;
   const curMode = setViewMode ? viewMode : internalMode;
@@ -634,9 +634,20 @@ export default function MarketPrices() {
   const [chartViewMode, setChartViewMode] = useState("carousel");
   const [tableFilter, setTableFilter] = useState("all");
 
-  useEffect(() => {
-    setActiveSlide(0);
-  }, [period, selectedCrop]);
+  const fetchPrediction = async (crop, mandi, p) => {
+    if (!crop || !mandi) return;
+    setLoading(true);
+    setError("");
+    try {
+      const data = await api.getMarketPrediction(crop, mandi, p);
+      if (data.error) throw new Error(data.error);
+      setResult(data);
+    } catch (err) {
+      setError(err.message || "Failed to load price prediction.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -656,7 +667,7 @@ export default function MarketPrices() {
               setMandisList(mRes.mandis);
               const defaultMandi = mRes.mandis[0].market;
               setSelectedMandi(defaultMandi);
-              fetchPrediction(defaultCrop, defaultMandi, period);
+              fetchPrediction(defaultCrop, defaultMandi, 7);
             }
           });
         }
@@ -666,21 +677,6 @@ export default function MarketPrices() {
       active = false;
     };
   }, []);
-
-  const fetchPrediction = async (crop, mandi, p) => {
-    if (!crop || !mandi) return;
-    setLoading(true);
-    setError("");
-    try {
-      const data = await api.getMarketPrediction(crop, mandi, p);
-      if (data.error) throw new Error(data.error);
-      setResult(data);
-    } catch (err) {
-      setError(err.message || "Failed to load price prediction.");
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -698,6 +694,7 @@ export default function MarketPrices() {
 
   const handleCropChange = (newCrop) => {
     setSelectedCrop(newCrop);
+    setActiveSlide(0);
     setError("");
     api.getMarketMandis(newCrop).then((res) => {
       if (res?.mandis) {
@@ -871,7 +868,10 @@ export default function MarketPrices() {
               <select
                 className="form-select"
                 value={period}
-                onChange={(e) => setPeriod(Number(e.target.value))}
+                onChange={(e) => {
+                  setPeriod(Number(e.target.value));
+                  setActiveSlide(0);
+                }}
               >
                 <option value={7}>
                   {t("market.period_7", "7 Days (Recommended)")}

@@ -115,6 +115,9 @@ export default function DiseaseDetection() {
       return;
     }
 
+    if (preview) {
+      URL.revokeObjectURL(preview);
+    }
     setFile(selectedFile);
     setPreview(URL.createObjectURL(selectedFile));
     setResult(null);
@@ -640,8 +643,10 @@ export default function DiseaseDetection() {
                   Confidence Score
                 </p>
                 <p style={{ fontSize: "17px", fontWeight: 700 }}>
-                  {result.confidence_percent ||
-                    (result.confidence * 100).toFixed(1)}
+                  {result.confidence_percent ??
+                    (result.confidence != null
+                      ? (result.confidence * 100).toFixed(1)
+                      : "N/A")}
                   %
                 </p>
               </div>

@@ -77,7 +77,7 @@ def get_mandis():
     df = model_artifact["latest_state"]
     matched = df[df["Commodity"].str.lower() == crop.lower()]
     if matched.empty:
-        matched = df[df["Commodity"].str.lower().str.contains(crop.lower(), na=False)]
+        matched = df[df["Commodity"].str.lower().str.contains(crop.lower(), na=False, regex=False)]
 
     if matched.empty:
         return jsonify({"mandis": [], "count": 0})
@@ -123,7 +123,7 @@ def predict_price():
 
     matched = df[df["Commodity"].str.lower() == crop.lower()]
     if matched.empty:
-        matched = df[df["Commodity"].str.lower().str.contains(crop.lower(), na=False)]
+        matched = df[df["Commodity"].str.lower().str.contains(crop.lower(), na=False, regex=False)]
     if matched.empty:
         matched = df.head(10)
 
@@ -131,7 +131,7 @@ def predict_price():
     if mandi:
         m_matched = matched[matched["Market"].str.lower() == mandi.lower()]
         if m_matched.empty:
-            m_matched = matched[matched["Market"].str.lower().str.contains(mandi.lower(), na=False)]
+            m_matched = matched[matched["Market"].str.lower().str.contains(mandi.lower(), na=False, regex=False)]
         if not m_matched.empty:
             selected_row = m_matched.iloc[0].copy()
 

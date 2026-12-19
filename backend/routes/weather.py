@@ -114,6 +114,9 @@ def weather_advice():
     except (ValueError, TypeError):
         return jsonify({"error": "Provide valid numeric 'lat' and 'lon' query parameters."}), 400
 
+    if not (-90.0 <= lat <= 90.0) or not (-180.0 <= lon <= 180.0):
+        return jsonify({"error": "Coordinates out of range: 'lat' must be between -90 and 90, 'lon' between -180 and 180."}), 400
+
     cache_key = get_cache_key(lat, lon)
     now = time.time()
 

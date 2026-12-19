@@ -130,6 +130,12 @@ export default function LandingPage() {
     }
   };
 
+  const handleEmptyLink = (e) => {
+    if (!e.currentTarget.getAttribute("href")) {
+      e.preventDefault();
+    }
+  };
+
   const handleGetStarted = (e) => {
     e?.preventDefault();
     const token = localStorage.getItem("agriai_token");
@@ -658,12 +664,13 @@ export default function LandingPage() {
                 </h4>
                 <div className="footer-social-links">
                   <a
-                    href="https://github.com/Aniruddhasain7"
+                    href=""
                     target="_blank"
                     rel="noreferrer"
                     className="footer-social-btn"
                     title="AgriAI on GitHub"
                     aria-label="AgriAI on GitHub"
+                    onClick={handleEmptyLink}
                   >
                     <svg
                       width="17"
@@ -680,12 +687,13 @@ export default function LandingPage() {
                   </a>
 
                   <a
-                    href="https://twitter.com"
+                    href=""
                     target="_blank"
                     rel="noreferrer"
                     className="footer-social-btn"
                     title="AgriAI on X / Twitter"
                     aria-label="AgriAI on X"
+                    onClick={handleEmptyLink}
                   >
                     <svg
                       width="15"
@@ -698,12 +706,13 @@ export default function LandingPage() {
                   </a>
 
                   <a
-                    href="https://lnkd.in/p/dU7YySH5"
+                    href=""
                     target="_blank"
                     rel="noreferrer"
                     className="footer-social-btn"
                     title="AgriAI on LinkedIn"
                     aria-label="AgriAI on LinkedIn"
+                    onClick={handleEmptyLink}
                   >
                     <svg
                       width="16"
@@ -769,12 +778,12 @@ export default function LandingPage() {
               </h4>
               <ul className="footer-links-list">
                 <li className="footer-link-item">
-                  <a href="mailto:aniruddhasain94@gmail.com">
+                  <a href="" onClick={handleEmptyLink}>
                     {t("footer.contact_us", "Contact Us")}
                   </a>
                 </li>
                 <li className="footer-link-item">
-                  <a href="mailto:aniruddhasain94@gmail.com?subject=AgriAI%20Feedback%20or%20Issue">
+                  <a href="" onClick={handleEmptyLink}>
                     {t("footer.feedback_issues", "Feedback & Issues")}
                   </a>
                 </li>

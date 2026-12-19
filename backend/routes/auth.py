@@ -16,7 +16,6 @@ def register():
         return jsonify({"error": "Fields 'name', 'email', and 'password' are required."}), 400
 
     try:
-        db.create_all()
         if User.query.filter_by(email=email).first():
             return jsonify({"error": "An account with this email address already exists."}), 400
 
@@ -46,7 +45,6 @@ def login():
         return jsonify({"error": "Both 'email' and 'password' are required."}), 400
 
     try:
-        db.create_all()
         user = User.query.filter_by(email=email).first()
         if not user or not user.check_password(password):
             return jsonify({"error": "Invalid email address or password."}), 401
