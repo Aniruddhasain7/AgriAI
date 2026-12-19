@@ -117,11 +117,11 @@ graph TB
 
 ### 🏢 3-Tier Layer Breakdown
 
-| Tier | Layer | Deployment Environment | Overview |
-| :--: | :-- | :-- | :-- |
-| **Tier 1** | **Presentation Tier** _(Client Layer)_ | Vercel Static Cloud | Responsive React 19 / Vite SPA with EN/HI/BN localization, camera leaf scanning, interactive charts, and REST API client. |
-| **Tier 2** | **Application Tier** _(Business & AI Logic Layer)_ | Render Web Service (Docker — Python 3.11.9-slim) | Flask REST API with PBKDF2 auth, ML inference (LiteRT & Scikit-Learn), soil balancer, weather advisories, and Groq AI chatbot. |
-| **Tier 3** | **Data Tier** _(Persistence & Model Storage Layer)_ | Neon Serverless PostgreSQL + Container Disk | PostgreSQL via SQLAlchemy ORM for users and logs, plus serialized ML models (`.tflite`, `.joblib`) and metadata. |
+| Tier | Layer | Deployment Environment | Core Technologies | Key Components / Modules | Primary Responsibilities |
+| :--: | :-- | :-- | :-- | :-- | :-- |
+| **Tier 1** | **Presentation Tier** _(Client Layer)_ | Vercel Static Cloud (`vercel.json` SPA routing) | React 19, Vite, React Router DOM, Lucide React, `i18next` / `react-i18next` | `App.jsx`, `Navbar`, `ThemeToggle`, `LanguageSwitcher`, `src/pages/*`, `src/i18n/*`, `src/api/client.js` | Renders responsive SPA with public and `ProtectedRoute`-guarded pages (`/dashboard`, `/disease`, `/crop`, `/yield`, `/soil`, `/weather`, `/market`, `/chatbot`), live camera/image capture, mandi forecast charts, light/dark glassmorphic themes, and EN/HI/BN localization. |
+| **Tier 2** | **Application Tier** _(Business & AI Logic Layer)_ | Render Web Service (Docker — `Python 3.11.9-slim`, Gunicorn WSGI) | Flask, Flask-CORS, LiteRT (`ai-edge-litert`), Scikit-Learn, Joblib, NumPy, Pandas, Groq AI SDK | `app.py` and `/api/*` blueprints: `auth.py`, `disease.py`, `crop_recommend.py`, `yield_predict.py`, `soil.py`, `weather.py`, `market.py`, `chatbot.py` | Enforces `10 MB` upload cap and centralized JSON error/rollback handling; runs PBKDF2 auth & token validation; executes ML inference (leaf disease, crop, yield, 7/14/30-day mandi price forecasts) and rule-based soil N-P-K/pH balancing; integrates Open-Meteo and Groq AI (`openai/gpt-oss-120b` / `20b`). |
+| **Tier 3** | **Data Tier** _(Persistence & Model Storage Layer)_ | Neon Serverless PostgreSQL + Container Filesystem (`backend/models/`) | PostgreSQL, Flask-SQLAlchemy, `psycopg2-binary`, TFLite, Joblib, JSON | `models_db.py` (`users`, `disease_history`, `prediction_history`); `disease_model.tflite`, `crop_model.joblib`, `yield_model.joblib`, `market_forecast_model.joblib`, `class_indices.json`, `market_metadata.json` | Persists relational user accounts (auto-seeding `demo@agriai.org` when empty), disease scan logs, and tool prediction history with connection pooling (`pool_pre_ping`, `pool_recycle: 300s`); stores serialized ML weights, label mappings, and 100+ commodity/mandi metadata. |
 
 ---
 
