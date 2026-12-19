@@ -151,7 +151,7 @@ export default function LandingPage() {
     <>
       <div style={{ display: "flex", flexDirection: "column", gap: "56px" }}>
         <section
-          className="glass-card hero-card"
+          className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md transition-all duration-250 ease-out hover:border-primary-400 !bg-[image:var(--hero-bg)] !border-[var(--hero-border)] p-4 md:p-9"
           style={{
             padding: "52px 36px",
             display: "grid",
@@ -163,7 +163,7 @@ export default function LandingPage() {
           }}
         >
           <div style={{ textAlign: "left" }}>
-            <div className="page-badge">
+            <div className="inline-flex items-center gap-2 bg-primary-500/12 text-primary-500 text-[11.5px] md:text-[13px] font-semibold px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-full mb-3 border border-primary-500/20">
               <Sparkles size={14} />
               <span>
                 {t(
@@ -212,7 +212,7 @@ export default function LandingPage() {
             >
               <button
                 onClick={handleGetStarted}
-                className="btn-primary"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px]"
                 style={{
                   width: "auto",
                   padding: "14px 36px",
@@ -250,8 +250,7 @@ export default function LandingPage() {
                 </p>
               </div>
               <div
-                className="desktop-only"
-                style={{ width: "1px", background: "var(--border-color)" }}
+                className="hidden md:block w-px bg-border-theme"
               />
               <div>
                 <p
@@ -268,8 +267,7 @@ export default function LandingPage() {
                 </p>
               </div>
               <div
-                className="desktop-only"
-                style={{ width: "1px", background: "var(--border-color)" }}
+                className="hidden md:block w-px bg-border-theme"
               />
               <div>
                 <p
@@ -403,7 +401,7 @@ export default function LandingPage() {
               return (
                 <div
                   key={idx}
-                  className="glass-card"
+                  className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400"
                   style={{
                     textAlign: "left",
                     padding: "28px",
@@ -478,7 +476,7 @@ export default function LandingPage() {
 
         <section id="how-it-works" style={{ textAlign: "center" }}>
           <div style={{ maxWidth: "600px", margin: "0 auto 36px" }}>
-            <div className="page-badge" style={{ margin: "0 auto 12px" }}>
+            <div className="inline-flex items-center gap-2 bg-primary-500/12 text-primary-500 text-[11.5px] md:text-[13px] font-semibold px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-full mb-3 border border-primary-500/20" style={{ margin: "0 auto 12px" }}>
               <ShieldCheck size={14} />
               <span>
                 {t("landing.workflow_badge", "Simple 3-Step Process")}
@@ -509,7 +507,7 @@ export default function LandingPage() {
               return (
                 <div
                   key={idx}
-                  className="glass-card"
+                  className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400"
                   style={{
                     textAlign: "left",
                     padding: "32px",
@@ -579,7 +577,7 @@ export default function LandingPage() {
         </section>
 
         <section
-          className="glass-card hero-card"
+          className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md transition-all duration-250 ease-out hover:border-primary-400 !bg-[image:var(--hero-bg)] !border-[var(--hero-border)] p-4 md:p-9"
           style={{
             padding: "48px 32px",
             textAlign: "center",
@@ -618,7 +616,7 @@ export default function LandingPage() {
 
             <button
               onClick={handleGetStarted}
-              className="btn-primary"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px]"
               style={{
                 width: "auto",
                 padding: "14px 36px",
@@ -634,40 +632,40 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <footer className="agri-footer">
-          <div className="footer-glow-bg" />
+        <footer className="w-full mt-4 bg-bg-card dark:bg-[rgba(11,26,20,0.75)] backdrop-blur-xl border border-border-theme dark:border-[rgba(52,211,153,0.16)] rounded-xl shadow-[0_16px_40px_-12px_rgba(0,0,0,0.08)] dark:shadow-[0_20px_48px_-12px_rgba(0,0,0,0.4)] overflow-visible relative transition-all duration-300">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[70%] h-[180px] bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.12)_0%,transparent_70%)] pointer-events-none z-0" />
 
-          <div className="footer-main-grid">
-            <div className="footer-col footer-brand-col">
-              <Link to="/" className="footer-brand-logo" onClick={scrollToTop}>
+          <div className="relative z-10 p-[28px_20px_24px] sm:p-[36px_32px_28px] lg:p-[36px_44px_28px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-7 sm:gap-[36px_28px] lg:gap-8 text-left items-start">
+            <div className="flex flex-col sm:col-span-2 lg:col-span-1 sm:pb-2 lg:pb-0">
+              <Link to="/" className="inline-flex items-center gap-2.5 no-underline mb-2.5 md:mb-3.5 w-fit" onClick={scrollToTop}>
                 <img
                   src={logoImg}
                   alt="AgriAI Logo"
-                  className="footer-logo-icon"
+                  className="w-9 h-9 object-contain shrink-0 drop-shadow-[0_4px_10px_rgba(16,185,129,0.25)]"
                 />
-                <span className="footer-logo-text">
-                  Agri<span>AI</span>
+                <span className="font-heading font-extrabold text-[20px] md:text-[22px] tracking-[-0.5px] text-text-main">
+                  Agri<span className="text-primary-500">AI</span>
                 </span>
               </Link>
 
-              <p className="footer-brand-desc">
+              <p className="text-[13px] md:text-[13.5px] text-text-muted leading-[1.55] md:leading-[1.6] max-w-full lg:max-w-[320px] mb-4 lg:mb-0 text-pretty">
                 {t(
                   "footer.desc",
                   "Next-generation precision agriculture platform combining deep learning crop diagnostics, yield prediction, and multilingual AI advisory.",
                 )}
               </p>
 
-              <div className="footer-social-section">
-                <h4 className="footer-col-title footer-social-heading">
-                  <Share2 size={15} />
+              <div className="mt-5">
+                <h4 className="font-heading text-[11px] sm:text-[11.5px] md:text-[12px] font-bold uppercase tracking-[0.08em] text-text-main mb-3 flex items-center gap-[7px]">
+                  <Share2 size={15} className="text-primary-500 shrink-0" />
                   <span>{t("footer.connect_with_us", "Connect with Us")}</span>
                 </h4>
-                <div className="footer-social-links">
+                <div className="flex items-center gap-[18px] md:gap-3">
                   <a
                     href=""
                     target="_blank"
                     rel="noreferrer"
-                    className="footer-social-btn"
+                    className="inline-flex items-center justify-center w-9 h-9 text-text-muted no-underline bg-bg-input border border-border-theme p-0 rounded-sm transition-all duration-200 cursor-pointer hover:text-primary-500 hover:border-primary-500/40 hover:bg-primary-500/8 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(16,185,129,0.18)]"
                     title="AgriAI on GitHub"
                     aria-label="AgriAI on GitHub"
                     onClick={handleEmptyLink}
@@ -690,7 +688,7 @@ export default function LandingPage() {
                     href=""
                     target="_blank"
                     rel="noreferrer"
-                    className="footer-social-btn"
+                    className="inline-flex items-center justify-center w-9 h-9 text-text-muted no-underline bg-bg-input border border-border-theme p-0 rounded-sm transition-all duration-200 cursor-pointer hover:text-primary-500 hover:border-primary-500/40 hover:bg-primary-500/8 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(16,185,129,0.18)]"
                     title="AgriAI on X / Twitter"
                     aria-label="AgriAI on X"
                     onClick={handleEmptyLink}
@@ -709,7 +707,7 @@ export default function LandingPage() {
                     href=""
                     target="_blank"
                     rel="noreferrer"
-                    className="footer-social-btn"
+                    className="inline-flex items-center justify-center w-9 h-9 text-text-muted no-underline bg-bg-input border border-border-theme p-0 rounded-sm transition-all duration-200 cursor-pointer hover:text-primary-500 hover:border-primary-500/40 hover:bg-primary-500/8 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(16,185,129,0.18)]"
                     title="AgriAI on LinkedIn"
                     aria-label="AgriAI on LinkedIn"
                     onClick={handleEmptyLink}
@@ -733,57 +731,57 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div className="footer-col">
-              <h4 className="footer-col-title">
-                <Compass size={15} />
+            <div className="flex flex-col">
+              <h4 className="font-heading text-[11px] sm:text-[11.5px] md:text-[12px] font-bold uppercase tracking-[0.08em] text-text-main mb-2.5 sm:mb-3.5 md:mb-4 flex items-center gap-[7px]">
+                <Compass size={15} className="text-primary-500 shrink-0" />
                 <span>{t("footer.nav_title", "Navigation")}</span>
               </h4>
-              <ul className="footer-links-list">
-                <li className="footer-link-item">
-                  <Link to="/" onClick={scrollToTop}>
+              <ul className="list-none p-0 m-0 flex flex-col gap-2.5 md:gap-3">
+                <li>
+                  <Link to="/" onClick={scrollToTop} className="text-text-muted no-underline text-[12.5px] sm:text-[13px] md:text-[13.5px] font-medium inline-block py-0.5 transition-all duration-200 hover:text-primary-500 hover:translate-x-[3px]">
                     {t("footer.home", "Home")}
                   </Link>
                 </li>
-                <li className="footer-link-item">
-                  <Link to="/dashboard" onClick={scrollToTop}>
+                <li>
+                  <Link to="/dashboard" onClick={scrollToTop} className="text-text-muted no-underline text-[12.5px] sm:text-[13px] md:text-[13.5px] font-medium inline-block py-0.5 transition-all duration-200 hover:text-primary-500 hover:translate-x-[3px]">
                     {t("footer.tools_dashboard", "Tools Dashboard")}
                   </Link>
                 </li>
               </ul>
             </div>
 
-            <div className="footer-col">
-              <h4 className="footer-col-title">
-                <Info size={15} />
+            <div className="flex flex-col">
+              <h4 className="font-heading text-[11px] sm:text-[11.5px] md:text-[12px] font-bold uppercase tracking-[0.08em] text-text-main mb-2.5 sm:mb-3.5 md:mb-4 flex items-center gap-[7px]">
+                <Info size={15} className="text-primary-500 shrink-0" />
                 <span>{t("footer.about_title", "About")}</span>
               </h4>
-              <ul className="footer-links-list">
-                <li className="footer-link-item">
-                  <button onClick={() => setActiveModal("data")}>
+              <ul className="list-none p-0 m-0 flex flex-col gap-2.5 md:gap-3">
+                <li>
+                  <button onClick={() => setActiveModal("data")} className="text-text-muted no-underline text-[12.5px] sm:text-[13px] md:text-[13.5px] font-medium inline-block bg-transparent border-0 py-0.5 cursor-pointer font-sans text-left transition-all duration-200 hover:text-primary-500 hover:translate-x-[3px]">
                     {t("footer.about_agriai", "About AgriAI")}
                   </button>
                 </li>
-                <li className="footer-link-item">
-                  <button onClick={scrollToHowItWorks}>
+                <li>
+                  <button onClick={scrollToHowItWorks} className="text-text-muted no-underline text-[12.5px] sm:text-[13px] md:text-[13.5px] font-medium inline-block bg-transparent border-0 py-0.5 cursor-pointer font-sans text-left transition-all duration-200 hover:text-primary-500 hover:translate-x-[3px]">
                     {t("footer.how_it_works", "How It Works")}
                   </button>
                 </li>
               </ul>
             </div>
 
-            <div className="footer-col">
-              <h4 className="footer-col-title">
-                <Mail size={15} />
+            <div className="flex flex-col">
+              <h4 className="font-heading text-[11px] sm:text-[11.5px] md:text-[12px] font-bold uppercase tracking-[0.08em] text-text-main mb-2.5 sm:mb-3.5 md:mb-4 flex items-center gap-[7px]">
+                <Mail size={15} className="text-primary-500 shrink-0" />
                 <span>{t("footer.contact_title", "Contact")}</span>
               </h4>
-              <ul className="footer-links-list">
-                <li className="footer-link-item">
-                  <a href="" onClick={handleEmptyLink}>
+              <ul className="list-none p-0 m-0 flex flex-col gap-2.5 md:gap-3">
+                <li>
+                  <a href="" onClick={handleEmptyLink} className="text-text-muted no-underline text-[12.5px] sm:text-[13px] md:text-[13.5px] font-medium inline-block py-0.5 transition-all duration-200 hover:text-primary-500 hover:translate-x-[3px]">
                     {t("footer.contact_us", "Contact Us")}
                   </a>
                 </li>
-                <li className="footer-link-item">
-                  <a href="" onClick={handleEmptyLink}>
+                <li>
+                  <a href="" onClick={handleEmptyLink} className="text-text-muted no-underline text-[12.5px] sm:text-[13px] md:text-[13.5px] font-medium inline-block py-0.5 transition-all duration-200 hover:text-primary-500 hover:translate-x-[3px]">
                     {t("footer.feedback_issues", "Feedback & Issues")}
                   </a>
                 </li>
@@ -791,8 +789,8 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="footer-bottom-bar">
-            <div className="footer-copyright">
+          <div className="relative z-10 p-[16px_16px_20px] sm:p-[20px_24px] lg:p-[16px_40px] flex flex-col lg:flex-row items-center justify-between gap-3.5 lg:gap-[18px] border-t border-border-theme bg-black/[0.015] dark:bg-black/20 text-[12.5px] text-text-light flex-wrap rounded-b-xl">
+            <div className="flex items-center justify-center lg:justify-start gap-1.5 md:gap-2 text-center lg:text-left font-medium text-text-muted text-[11px] md:text-[12.5px] whitespace-normal lg:whitespace-nowrap leading-snug order-1 lg:order-none">
               <span>
                 &copy; {new Date().getFullYear()}{" "}
                 {t(
@@ -802,17 +800,17 @@ export default function LandingPage() {
               </span>
             </div>
 
-            <div className="footer-legal-wrap">
-              <div className="footer-legal-links">
-                <button onClick={() => setActiveModal("privacy")}>
+            <div className="flex items-center justify-center gap-4 flex-wrap w-full lg:w-auto order-2 lg:order-none">
+              <div className="flex flex-row flex-wrap items-center justify-center gap-[4px_8px] sm:gap-[6px_12px] md:gap-2.5">
+                <button onClick={() => setActiveModal("privacy")} className="bg-transparent border-0 p-[2px_4px] text-text-muted text-[11px] sm:text-[11.5px] md:text-[12px] font-sans font-medium cursor-pointer rounded-sm transition-colors duration-200 hover:text-primary-500">
                   {t("footer.privacy_policy", "Privacy Policy")}
                 </button>
-                <span className="bullet">&bull;</span>
-                <button onClick={() => setActiveModal("terms")}>
+                <span className="text-text-light opacity-35 text-[10px]">&bull;</span>
+                <button onClick={() => setActiveModal("terms")} className="bg-transparent border-0 p-[2px_4px] text-text-muted text-[11px] sm:text-[11.5px] md:text-[12px] font-sans font-medium cursor-pointer rounded-sm transition-colors duration-200 hover:text-primary-500">
                   {t("footer.terms_of_service", "Terms of Service")}
                 </button>
-                <span className="bullet">&bull;</span>
-                <button onClick={() => setActiveModal("data")}>
+                <span className="text-text-light opacity-35 text-[10px]">&bull;</span>
+                <button onClick={() => setActiveModal("data")} className="bg-transparent border-0 p-[2px_4px] text-text-muted text-[11px] sm:text-[11.5px] md:text-[12px] font-sans font-medium cursor-pointer rounded-sm transition-colors duration-200 hover:text-primary-500">
                   {t("footer.documentation", "Documentation")}
                 </button>
               </div>
@@ -824,7 +822,11 @@ export default function LandingPage() {
       <button
         type="button"
         onClick={scrollToTop}
-        className={`back-to-top-popup ${showScrollTop ? "visible" : ""}`}
+        className={`fixed bottom-4 sm:bottom-5 md:bottom-7 right-3.5 sm:right-[18px] md:right-7 w-[38px] h-[38px] sm:w-10 sm:h-10 md:w-[42px] md:h-[42px] rounded-full bg-gradient-to-br from-primary-600 to-primary-500 text-white border border-white/30 dark:border-primary-400/30 shadow-[0_8px_24px_rgba(16,185,129,0.35)] dark:shadow-[0_8px_24px_rgba(16,185,129,0.25)] flex items-center justify-center cursor-pointer z-[99] transition-all duration-250 ease-out hover:-translate-y-[3px] hover:scale-[1.06] hover:shadow-[0_10px_28px_rgba(16,185,129,0.5)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-95 ${
+          showScrollTop
+            ? "opacity-100 visible translate-y-0 scale-100"
+            : "opacity-0 invisible translate-y-4 scale-85"
+        }`}
         aria-label="Back to top"
         title="Back to top"
       >
@@ -833,17 +835,17 @@ export default function LandingPage() {
 
       {activeModal && (
         <div
-          className="footer-modal-overlay"
+          className="fixed inset-0 bg-black/65 backdrop-blur-sm z-[1000] flex items-center justify-center p-5 animate-modal-fade"
           onClick={() => setActiveModal(null)}
         >
           <div
-            className="footer-modal-card"
+            className="bg-bg-card border border-border-theme rounded-md shadow-[var(--shadow-lg)] max-w-[600px] w-full max-h-[85vh] flex flex-col overflow-hidden animate-modal-scale text-left"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
           >
-            <div className="footer-modal-header">
-              <h3 className="footer-modal-title">
+            <div className="p-[18px_22px] border-b border-border-theme flex items-center justify-between">
+              <h3 className="font-heading text-[19px] font-bold text-text-main flex items-center gap-2.5">
                 {activeModal === "privacy" && (
                   <>
                     <Lock size={20} />
@@ -872,7 +874,7 @@ export default function LandingPage() {
                 )}
               </h3>
               <button
-                className="footer-modal-close"
+                className="bg-bg-input border border-border-theme text-text-muted w-8 h-8 rounded-sm flex items-center justify-center cursor-pointer transition-all duration-200 hover:text-text-main hover:border-primary-500"
                 onClick={() => setActiveModal(null)}
                 aria-label="Close dialog"
               >
@@ -880,7 +882,7 @@ export default function LandingPage() {
               </button>
             </div>
 
-            <div className="footer-modal-body">
+            <div className="p-[22px] overflow-y-auto text-[14px] text-text-muted leading-[1.6] flex flex-col gap-3.5 [&_h4]:text-[15px] [&_h4]:font-bold [&_h4]:text-text-main [&_h4]:mt-1.5">
               {activeModal === "privacy" && (
                 <>
                   <p>
@@ -992,9 +994,9 @@ export default function LandingPage() {
               )}
             </div>
 
-            <div className="footer-modal-footer">
+            <div className="p-[14px_22px] border-t border-border-theme flex justify-end">
               <button
-                className="btn-primary"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px]"
                 onClick={() => setActiveModal(null)}
               >
                 <Check size={16} />

@@ -778,15 +778,15 @@ export default function MarketPrices() {
 
   return (
     <div style={{ maxWidth: "920px", margin: "0 auto", paddingBottom: 48 }}>
-      <div className="page-header" style={{ marginBottom: 22 }}>
-        <div className="page-badge">
+      <div className="mb-4 sm:mb-5 md:mb-8 text-left" style={{ marginBottom: 22 }}>
+        <div className="inline-flex items-center gap-2 bg-primary-500/12 text-primary-500 text-[11.5px] md:text-[13px] font-semibold px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-full mb-3 border border-primary-500/20">
           <Sparkles size={14} />
           <span>{t("market.badge", "Market Price Predictor")}</span>
         </div>
-        <h1 className="page-title">
+        <h1 className="text-[clamp(20px,6vw,24px)] sm:text-[26px] md:text-[32px] font-extrabold mb-2 text-text-main">
           {t("market.title", "Crop Market Price Prediction")}
         </h1>
-        <p className="page-subtitle">
+        <p className="text-text-muted text-[13px] sm:text-[14px] md:text-[16px]">
           {t(
             "market.subtitle",
             "Select your crop and mandi to view multi-day price forecasts, price trends, and AI selling advice.",
@@ -795,7 +795,7 @@ export default function MarketPrices() {
       </div>
 
       <div
-        className="glass-card"
+        className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400"
         style={{ padding: "20px 22px", marginBottom: 24 }}
       >
         <form onSubmit={handleSubmit}>
@@ -806,16 +806,16 @@ export default function MarketPrices() {
               gap: 16,
             }}
           >
-            <div className="form-group" style={{ margin: 0 }}>
+            <div className="flex flex-col gap-2 mb-5 text-left" style={{ margin: 0 }}>
               <label
-                className="form-label"
+                className="text-[14px] font-semibold text-text-main flex items-center gap-1.5 [&_svg]:text-primary-500 [&_svg]:shrink-0"
                 style={{ fontSize: 13, fontWeight: 700 }}
               >
                 <Sprout size={15} style={{ color: "var(--primary-500)" }} />
                 {t("market.crop_commodity", "Crop Commodity")}
               </label>
               <select
-                className="form-select"
+                className="w-full px-4 py-3 bg-bg-input border border-border-theme rounded-sm text-text-main font-sans text-[14.5px] outline-none transition-all duration-200 focus:border-border-focus focus:shadow-[0_0_0_3px_rgba(16,185,129,0.15)] max-md:min-h-[44px] max-md:text-[15px]"
                 value={selectedCrop}
                 onChange={(e) => handleCropChange(e.target.value)}
               >
@@ -827,16 +827,16 @@ export default function MarketPrices() {
               </select>
             </div>
 
-            <div className="form-group" style={{ margin: 0 }}>
+            <div className="flex flex-col gap-2 mb-5 text-left" style={{ margin: 0 }}>
               <label
-                className="form-label"
+                className="text-[14px] font-semibold text-text-main flex items-center gap-1.5 [&_svg]:text-primary-500 [&_svg]:shrink-0"
                 style={{ fontSize: 13, fontWeight: 700 }}
               >
-                <Building2 size={15} style={{ color: "var(--primary-500)" }} />
+                <Building2 size={15} style={{ color: "#3b82f6" }} />
                 {t("market.apmc_mandi", "APMC Mandi")}
               </label>
               <select
-                className="form-select"
+                className="w-full px-4 py-3 bg-bg-input border border-border-theme rounded-sm text-text-main font-sans text-[14.5px] outline-none transition-all duration-200 focus:border-border-focus focus:shadow-[0_0_0_3px_rgba(16,185,129,0.15)] max-md:min-h-[44px] max-md:text-[15px]"
                 value={selectedMandi}
                 onChange={(e) => {
                   setSelectedMandi(e.target.value);
@@ -857,16 +857,16 @@ export default function MarketPrices() {
               </select>
             </div>
 
-            <div className="form-group" style={{ margin: 0 }}>
+            <div className="flex flex-col gap-2 mb-5 text-left" style={{ margin: 0 }}>
               <label
-                className="form-label"
+                className="text-[14px] font-semibold text-text-main flex items-center gap-1.5 [&_svg]:text-primary-500 [&_svg]:shrink-0"
                 style={{ fontSize: 13, fontWeight: 700 }}
               >
-                <Calendar size={15} style={{ color: "var(--primary-500)" }} />
+                <Calendar size={15} style={{ color: "#f59e0b" }} />
                 {t("market.forecast_period", "Forecast Period")}
               </label>
               <select
-                className="form-select"
+                className="w-full px-4 py-3 bg-bg-input border border-border-theme rounded-sm text-text-main font-sans text-[14.5px] outline-none transition-all duration-200 focus:border-border-focus focus:shadow-[0_0_0_3px_rgba(16,185,129,0.15)] max-md:min-h-[44px] max-md:text-[15px]"
                 value={period}
                 onChange={(e) => {
                   setPeriod(Number(e.target.value));
@@ -895,7 +895,7 @@ export default function MarketPrices() {
           >
             <button
               type="submit"
-              className="btn-primary"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px]"
               disabled={loading}
               style={{
                 minWidth: 180,
@@ -944,7 +944,7 @@ export default function MarketPrices() {
             }}
           >
             <div
-              className="glass-card"
+              className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400"
               style={{
                 padding: "16px 18px",
                 borderLeft: "4px solid var(--primary-500)",
@@ -998,7 +998,7 @@ export default function MarketPrices() {
             </div>
 
             <div
-              className="glass-card"
+              className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400"
               style={{
                 padding: "16px 18px",
                 borderLeft: `4px solid ${gainAmount >= 0 ? "#10b981" : "#f43f5e"}`,
@@ -1057,7 +1057,7 @@ export default function MarketPrices() {
             </div>
 
             <div
-              className="glass-card"
+              className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400"
               style={{
                 padding: "16px 18px",
                 borderLeft: `4px solid ${recConfig.text}`,
@@ -1108,7 +1108,7 @@ export default function MarketPrices() {
             </div>
           </div>
 
-          <div className="glass-card" style={{ padding: "20px 22px" }}>
+          <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400" style={{ padding: "20px 22px" }}>
             <div
               style={{
                 display: "flex",
@@ -1164,7 +1164,7 @@ export default function MarketPrices() {
           </div>
 
           <div
-            className="glass-card"
+            className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400"
             style={{
               padding: "18px 20px",
               borderLeft: `4px solid ${recConfig.text}`,
@@ -1196,7 +1196,7 @@ export default function MarketPrices() {
           </div>
 
           {forecastRows.length > 0 && (
-            <div className="glass-card" style={{ padding: "18px 20px" }}>
+            <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400" style={{ padding: "18px 20px" }}>
               <div
                 style={{
                   display: "flex",

@@ -105,13 +105,13 @@ export default function Chatbot() {
 
   return (
     <div style={{ maxWidth: "860px", margin: "0 auto" }}>
-      <div className="page-header">
-        <div className="page-badge">
+      <div className="mb-4 sm:mb-5 md:mb-8 text-left">
+        <div className="inline-flex items-center gap-2 bg-primary-500/12 text-primary-500 text-[11.5px] md:text-[13px] font-semibold px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-full mb-3 border border-primary-500/20">
           <Bot size={14} />
           <span>{t("chatbot.badge", "AgriAI Expert Assistant")}</span>
         </div>
-        <h1 className="page-title">{t("chatbot.title", "Farmer Assistant")}</h1>
-        <p className="page-subtitle">
+        <h1 className="text-[clamp(20px,6vw,24px)] sm:text-[26px] md:text-[32px] font-extrabold mb-2 text-text-main">{t("chatbot.title", "Farmer Assistant")}</h1>
+        <p className="text-text-muted text-[13px] sm:text-[14px] md:text-[16px]">
           {t(
             "chatbot.subtitle",
             "Ask any question regarding crop diseases, fertilizers, weather protection, or market decisions in your language."
@@ -120,7 +120,7 @@ export default function Chatbot() {
       </div>
 
       <div
-        className="glass-card"
+        className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400"
         style={{
           padding: "0",
           overflow: "hidden",
@@ -315,15 +315,29 @@ export default function Chatbot() {
                 {m.role === "user" ? (
                   <div style={{ whiteSpace: "pre-wrap" }}>{m.text}</div>
                 ) : (
-                  <div className="chatbot-markdown">
+                  <div className="text-[14.5px] leading-[1.65] text-text-main break-words">
                     <ReactMarkdown
                       remarkPlugins={[remarkGfm]}
                       components={{
+                        h1: (props) => <h1 className="text-primary-600 dark:text-primary-400 font-heading font-bold text-[18px] mt-3.5 mb-1.5 leading-[1.3]" {...props} />,
+                        h2: (props) => <h2 className="text-primary-600 dark:text-primary-400 font-heading font-bold text-[16px] mt-3.5 mb-1.5 leading-[1.3]" {...props} />,
+                        h3: (props) => <h3 className="text-primary-600 dark:text-primary-400 font-heading font-bold text-[15px] mt-3.5 mb-1.5 leading-[1.3]" {...props} />,
+                        h4: (props) => <h4 className="text-primary-600 dark:text-primary-400 font-heading font-bold text-[14px] mt-3.5 mb-1.5 leading-[1.3]" {...props} />,
+                        p: (props) => <p className="my-1.5" {...props} />,
+                        ul: (props) => <ul className="my-2 pl-5 list-disc" {...props} />,
+                        ol: (props) => <ol className="my-2 pl-5 list-decimal" {...props} />,
+                        li: (props) => <li className="mb-1" {...props} />,
+                        strong: (props) => <strong className="font-bold text-primary-600 dark:text-primary-400" {...props} />,
                         table: (props) => (
-                          <div className="chatbot-markdown-table-wrapper">
-                            <table {...props} />
+                          <div className="overflow-x-auto my-3 rounded-sm border border-border-theme max-w-full">
+                            <table className="w-full min-w-[520px] border-collapse m-0 text-[13.5px] bg-bg-card" {...props} />
                           </div>
                         ),
+                        th: (props) => <th className="bg-primary-500/12 text-text-main font-semibold px-3.5 py-2.5 text-left border-b-[1.5px] border-border-theme whitespace-nowrap first:min-w-[130px]" {...props} />,
+                        td: (props) => <td className="px-3.5 py-2.5 border-b border-border-theme text-text-main align-top leading-[1.55] first:min-w-[130px] first:font-semibold" {...props} />,
+                        tr: (props) => <tr className="even:bg-primary-500/[0.03] last:[&_td]:border-b-0" {...props} />,
+                        blockquote: (props) => <blockquote className="border-l-[3px] border-primary-500 my-2.5 px-3 py-1.5 bg-primary-500/[0.06] rounded-r-sm" {...props} />,
+                        code: (props) => <code className="bg-black/8 dark:bg-white/10 px-1.5 py-0.5 rounded-[4px] text-[13px]" {...props} />,
                       }}
                     >
                       {typeof m.text === "string"
@@ -385,7 +399,7 @@ export default function Chatbot() {
                   gap: "8px",
                 }}
               >
-                <RefreshCw size={16} className="spinner" />
+                <RefreshCw size={16} className="animate-spin" />
                 <span>{t("chatbot.thinking", "AgriAI is thinking...")}</span>
               </div>
             </div>
@@ -481,7 +495,7 @@ export default function Chatbot() {
           <button
             onClick={() => sendMessage()}
             disabled={loading || !input.trim()}
-            className="btn-primary btn-icon"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px] !w-12 !min-w-12 !h-12 !min-h-12 !p-0 !rounded-full !shrink-0"
             aria-label={t("chatbot.send", "Send message")}
             style={{
               width: "48px",

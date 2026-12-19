@@ -297,6 +297,7 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     }),
+  getCropHistory: () => request("/crop/history"),
   getPredictionHistory: (toolType) =>
     request("/predictions/history" + (toolType ? `?tool=${toolType}` : "")),
 };

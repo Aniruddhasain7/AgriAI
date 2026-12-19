@@ -35,7 +35,7 @@ function AppContent() {
   return (
     <>
       {!hideNavbar && <Navbar />}
-      <main className={hideNavbar ? "" : "main-content"}>
+      <main className={hideNavbar ? "" : "flex-1 max-w-[1240px] w-full mx-auto px-2 pb-9 pt-2.5 sm:px-3 sm:pb-12 sm:pt-3.5 md:px-6 md:pb-16 md:pt-8"}>
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />

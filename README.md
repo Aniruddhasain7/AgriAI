@@ -31,7 +31,7 @@
 - **☀️ Weather & Spraying Advisory** — Pulls live weather and a 3-day forecast from Open-Meteo (GPS or search) and rates spraying windows (`Optimal`, `Marginal`, or `Avoid`).
 - **📈 Mandi Market Price Forecasting** — Forecasts 7, 14, or 30-day APMC mandi prices (`₹/quintal`) for 100+ commodities via `market_forecast_model.joblib`, with interactive charts, peak-price windows, and `HOLD` / `SELL NOW` / `MONITOR MARKET` advice.
 - **💬 Multilingual AI Chatbot** — Conversational farming assistant powered by Groq AI (`openai/gpt-oss-120b` / `20b` fallback) supporting English, Hindi (हिंदी), and Bengali (বাংলা).
-- **🛡️ Auth, History & Adaptive UI** — PBKDF2 authentication with Bearer tokens, PostgreSQL prediction/scan history, EN/HI/BN localization (`i18next`), and Light/Dark mode.
+- **🛡️ Auth, History & Adaptive UI** — PBKDF2 authentication with Bearer tokens, PostgreSQL prediction, crop recommendation & scan history, EN/HI/BN localization (`i18next`), and Light/Dark mode.
 
 ---
 
@@ -40,6 +40,7 @@
 | Domain                      | Technology              | Version              | Purpose                                                                                         |
 | :-------------------------- | :---------------------- | :------------------- | :---------------------------------------------------------------------------------------------- |
 | **Frontend Core**           | React 19                | `v19.2.8`            | Declarative component UI library                                                                |
+| **Styling**                 | Tailwind CSS            | `v4.3.5`             | Utility-first CSS framework with custom theme tokens & dark mode (`@tailwindcss/vite`)          |
 | **Build System**            | Vite                    | `v8.2.0`             | Ultra-fast development server & bundler                                                         |
 | **Icons & UI**              | Lucide React            | `v1.31.0`            | Modern, lightweight icon library                                                                |
 | **Internationalization**    | i18next / react-i18next | `v23.14.0 / v15.0.1` | Multilingual support (EN, HI, BN)                                                               |
@@ -121,7 +122,7 @@ graph TB
 | :--: | :-- | :-- | :-- | :-- | :-- |
 | **Tier 1** | **Presentation Tier** _(Client Layer)_ | Vercel Static Cloud (`vercel.json` SPA routing) | React 19, Vite, React Router DOM, Lucide React, `i18next` / `react-i18next` | `App.jsx`, `Navbar`, `ThemeToggle`, `LanguageSwitcher`, `src/pages/*`, `src/i18n/*`, `src/api/client.js` | Renders responsive SPA with public and `ProtectedRoute`-guarded pages (`/dashboard`, `/disease`, `/crop`, `/yield`, `/soil`, `/weather`, `/market`, `/chatbot`), live camera/image capture, mandi forecast charts, light/dark glassmorphic themes, and EN/HI/BN localization. |
 | **Tier 2** | **Application Tier** _(Business & AI Logic Layer)_ | Render Web Service (Docker — `Python 3.11.9-slim`, Gunicorn WSGI) | Flask, Flask-CORS, LiteRT (`ai-edge-litert`), Scikit-Learn, Joblib, NumPy, Pandas, Groq AI SDK | `app.py` and `/api/*` blueprints: `auth.py`, `disease.py`, `crop_recommend.py`, `yield_predict.py`, `soil.py`, `weather.py`, `market.py`, `chatbot.py` | Enforces `10 MB` upload cap and centralized JSON error/rollback handling; runs PBKDF2 auth & token validation; executes ML inference (leaf disease, crop, yield, 7/14/30-day mandi price forecasts) and rule-based soil N-P-K/pH balancing; integrates Open-Meteo and Groq AI (`openai/gpt-oss-120b` / `20b`). |
-| **Tier 3** | **Data Tier** _(Persistence & Model Storage Layer)_ | Neon Serverless PostgreSQL + Container Filesystem (`backend/models/`) | PostgreSQL, Flask-SQLAlchemy, `psycopg2-binary`, TFLite, Joblib, JSON | `models_db.py` (`users`, `disease_history`, `prediction_history`); `disease_model.tflite`, `crop_model.joblib`, `yield_model.joblib`, `market_forecast_model.joblib`, `class_indices.json`, `market_metadata.json` | Persists relational user accounts (auto-seeding `demo@agriai.org` when empty), disease scan logs, and tool prediction history with connection pooling (`pool_pre_ping`, `pool_recycle: 300s`); stores serialized ML weights, label mappings, and 100+ commodity/mandi metadata. |
+| **Tier 3** | **Data Tier** _(Persistence & Model Storage Layer)_ | Neon Serverless PostgreSQL + Container Filesystem (`backend/models/`) | PostgreSQL, Flask-SQLAlchemy, `psycopg2-binary`, TFLite, Joblib, JSON | `models_db.py` (`users`, `disease_history`, `prediction_history`, `crop_recommendation_history`); `disease_model.tflite`, `crop_model.joblib`, `yield_model.joblib`, `market_forecast_model.joblib`, `class_indices.json`, `market_metadata.json` | Persists relational user accounts (auto-seeding `demo@agriai.org` when empty), disease scan logs, crop recommendation logs, and tool prediction history with connection pooling (`pool_pre_ping`, `pool_recycle: 300s`); stores serialized ML weights, label mappings, and 100+ commodity/mandi metadata. |
 
 ---
 
@@ -132,7 +133,7 @@ AgriAI/
 ├── backend/
 │   ├── Dockerfile            # Docker image — locks Python 3.11.9-slim runtime
 │   ├── app.py                # Flask Application Factory, Routes & Error Handlers
-│   ├── models_db.py          # SQLAlchemy Models (User, DiseaseHistory, PredictionHistory)
+│   ├── models_db.py          # SQLAlchemy Models (User, DiseaseHistory, PredictionHistory, CropRecommendationHistory)
 │   ├── requirements.txt      # Python Dependencies (LiteRT, Flask, Gunicorn, psycopg2, scikit-learn, pandas)
 │   ├── models/
 │   │   ├── disease_model.tflite          # Custom Deep CNN disease detection model (TFLite format)
@@ -173,7 +174,7 @@ AgriAI/
 │   │   │   ├── SignupPage.jsx
 │   │   │   └── LoadingPage.jsx
 │   │   ├── i18n/             # Locale Translations (en, hi, bn)
-│   │   └── index.css         # Global Glassmorphic Design System & CSS Variables
+│   │   └── index.css         # Tailwind CSS v4 Theme Tokens, Dark Mode & Base Styles
 │   ├── vercel.json           # Vercel SPA Client-Side Routing Configuration
 │   └── package.json          # Frontend Dependencies & Scripts
 ├── .gitattributes            # Excludes .ipynb notebooks from GitHub language stats
@@ -282,6 +283,7 @@ The application can be deployed using a **free-forever cloud stack**:
 | `POST` | `/api/disease/predict`     | Leaf disease diagnosis from photo scan                                                                 |
 | `GET`  | `/api/disease/history`     | Retrieve past disease diagnosis history                                                                |
 | `POST` | `/api/crop/recommend`      | Crop recommendation based on soil N-P-K & weather inputs                                               |
+| `GET`  | `/api/crop/history`        | Retrieve past crop recommendation history                                                              |
 | `POST` | `/api/yield/predict`       | Crop harvest yield prediction (tonnes/hectare)                                                         |
 | `POST` | `/api/soil/recommend`      | Rule-based soil N-P-K & pH fertilizer/amendment recommendations                                        |
 | `GET`  | `/api/weather/advice`      | Live weather forecast & 3-day farming advisory                                                         |

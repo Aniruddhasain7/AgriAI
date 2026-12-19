@@ -17,6 +17,7 @@ class User(db.Model):
 
     disease_logs = db.relationship("DiseaseHistory", backref="user", lazy=True)
     prediction_logs = db.relationship("PredictionHistory", backref="user", lazy=True)
+    crop_recommendation_logs = db.relationship("CropRecommendationHistory", backref="user", lazy=True)
 
     def __init__(self, name=None, email=None, farm_type="Grain & Crops", password_hash=None, **kwargs):
         super().__init__(**kwargs)
@@ -109,5 +110,73 @@ class PredictionHistory(db.Model):
             "tool_type": self.tool_type,
             "input_data": self.input_data,
             "result_data": self.result_data,
+            "created_at": self.created_at.isoformat() if self.created_at else None,
+        }
+
+
+class CropRecommendationHistory(db.Model):
+    __tablename__ = "crop_recommendation_history"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=True)
+    nitrogen = db.Column(db.Float, nullable=False)
+    phosphorus = db.Column(db.Float, nullable=False)
+    potassium = db.Column(db.Float, nullable=False)
+    temperature = db.Column(db.Float, nullable=False)
+    humidity = db.Column(db.Float, nullable=False)
+    ph = db.Column(db.Float, nullable=False)
+    rainfall = db.Column(db.Float, nullable=False)
+    recommended_crop = db.Column(db.String(100), nullable=False)
+    confidence = db.Column(db.Float, nullable=False)
+    top_recommendations = db.Column(db.Text, nullable=True)
+    source = db.Column(db.String(50), nullable=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    def __init__(
+        self,
+        user_id=None,
+        nitrogen=0.0,
+        phosphorus=0.0,
+        potassium=0.0,
+        temperature=0.0,
+        humidity=0.0,
+        ph=0.0,
+        rainfall=0.0,
+        recommended_crop="",
+        confidence=0.0,
+        top_recommendations="[]",
+        source="ml_model",
+        **kwargs,
+    ):
+        super().__init__(**kwargs)
+        if user_id is not None:
+            self.user_id = user_id
+        self.nitrogen = nitrogen
+        self.phosphorus = phosphorus
+        self.potassium = potassium
+        self.temperature = temperature
+        self.humidity = humidity
+        self.ph = ph
+        self.rainfall = rainfall
+        self.recommended_crop = recommended_crop
+        self.confidence = confidence
+        self.top_recommendations = top_recommendations
+        self.source = source
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "user_id": self.user_id,
+            "nitrogen": self.nitrogen,
+            "phosphorus": self.phosphorus,
+            "potassium": self.potassium,
+            "temperature": self.temperature,
+            "humidity": self.humidity,
+            "ph": self.ph,
+            "rainfall": self.rainfall,
+            "recommended_crop": self.recommended_crop,
+            "confidence": self.confidence,
+            "top_recommendations": self.top_recommendations,
+            "source": self.source,
             "created_at": self.created_at.isoformat() if self.created_at else None,
         }

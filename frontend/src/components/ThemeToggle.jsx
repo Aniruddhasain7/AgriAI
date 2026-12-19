@@ -19,19 +19,7 @@ export default function ThemeToggle() {
     <button
       onClick={toggleTheme}
       title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        width: "36px",
-        height: "36px",
-        borderRadius: "var(--radius-sm)",
-        border: "1px solid var(--border-color)",
-        background: "var(--bg-input)",
-        color: "var(--primary-500)",
-        cursor: "pointer",
-        transition: "all 0.2s ease",
-      }}
+      className="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-border-theme bg-bg-input text-primary-500 cursor-pointer transition-all duration-200 hover:border-primary-500 hover:bg-primary-500/8"
     >
       {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
     </button>

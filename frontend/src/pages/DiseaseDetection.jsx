@@ -218,19 +218,19 @@ export default function DiseaseDetection() {
 
   return (
     <div style={{ maxWidth: "780px", margin: "0 auto" }}>
-      <div className="page-header">
-        <div className="page-badge">
+      <div className="mb-4 sm:mb-5 md:mb-8 text-left">
+        <div className="inline-flex items-center gap-2 bg-primary-500/12 text-primary-500 text-[11.5px] md:text-[13px] font-semibold px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-full mb-3 border border-primary-500/20">
           <Scan size={14} />
           <span>AI Plant Disease Classifier</span>
         </div>
-        <h1 className="page-title">{t("disease.title")}</h1>
-        <p className="page-subtitle">
+        <h1 className="text-[clamp(20px,6vw,24px)] sm:text-[26px] md:text-[32px] font-extrabold mb-2 text-text-main">{t("disease.title")}</h1>
+        <p className="text-text-muted text-[13px] sm:text-[14px] md:text-[16px]">
           Take a live leaf photograph or upload an image to identify crop
           diseases and receive recommended treatment.
         </p>
       </div>
 
-      <div className="glass-card">
+      <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400">
         <form onSubmit={handleSubmit}>
           <div
             className={`dropzone ${preview ? "active" : ""} ${isDragging ? "dragging" : ""}`}
@@ -303,7 +303,7 @@ export default function DiseaseDetection() {
                 >
                   <button
                     type="button"
-                    className="btn-secondary"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-bg-input border border-border-theme text-text-main font-heading font-semibold text-[14.5px] rounded-sm cursor-pointer no-underline transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-primary-500 hover:text-primary-500 hover:bg-primary-500/8 hover:shadow-[0_6px_18px_rgba(16,185,129,0.15)] active:translate-y-0 active:scale-[0.98] max-md:min-h-[44px] max-md:text-[15px] max-md:w-full"
                     onClick={(e) => {
                       e.stopPropagation();
                       fileInputRef.current?.click();
@@ -319,7 +319,7 @@ export default function DiseaseDetection() {
                   </button>
                   <button
                     type="button"
-                    className="btn-secondary"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-bg-input border border-border-theme text-text-main font-heading font-semibold text-[14.5px] rounded-sm cursor-pointer no-underline transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-primary-500 hover:text-primary-500 hover:bg-primary-500/8 hover:shadow-[0_6px_18px_rgba(16,185,129,0.15)] active:translate-y-0 active:scale-[0.98] max-md:min-h-[44px] max-md:text-[15px] max-md:w-full"
                     onClick={(e) => {
                       e.stopPropagation();
                       openCamera();
@@ -335,7 +335,7 @@ export default function DiseaseDetection() {
                   </button>
                   <button
                     type="button"
-                    className="btn-secondary"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-bg-input border border-border-theme text-text-main font-heading font-semibold text-[14.5px] rounded-sm cursor-pointer no-underline transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-primary-500 hover:text-primary-500 hover:bg-primary-500/8 hover:shadow-[0_6px_18px_rgba(16,185,129,0.15)] active:translate-y-0 active:scale-[0.98] max-md:min-h-[44px] max-md:text-[15px] max-md:w-full"
                     onClick={(e) => {
                       e.stopPropagation();
                       clearSelection();
@@ -407,7 +407,7 @@ export default function DiseaseDetection() {
                 >
                   <button
                     type="button"
-                    className="btn-secondary"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-bg-input border border-border-theme text-text-main font-heading font-semibold text-[14.5px] rounded-sm cursor-pointer no-underline transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-primary-500 hover:text-primary-500 hover:bg-primary-500/8 hover:shadow-[0_6px_18px_rgba(16,185,129,0.15)] active:translate-y-0 active:scale-[0.98] max-md:min-h-[44px] max-md:text-[15px] max-md:w-full"
                     onClick={(e) => {
                       e.stopPropagation();
                       openCamera();
@@ -429,12 +429,12 @@ export default function DiseaseDetection() {
           <div style={{ marginTop: "24px" }}>
             <button
               type="submit"
-              className="btn-primary"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px]"
               disabled={loading || !file}
             >
               {loading ? (
                 <>
-                  <RefreshCw size={18} className="spinner" />
+                  <RefreshCw size={18} className="animate-spin" />
                   <span>{t("disease.analyzing")}</span>
                 </>
               ) : (
@@ -462,7 +462,7 @@ export default function DiseaseDetection() {
             }}
           >
             <div
-              className="glass-card"
+              className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400"
               style={{
                 width: "100%",
                 maxWidth: "520px",
@@ -539,7 +539,7 @@ export default function DiseaseDetection() {
               <div style={{ display: "flex", gap: "12px", marginTop: "20px" }}>
                 <button
                   type="button"
-                  className="btn-primary"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px]"
                   onClick={capturePhoto}
                 >
                   <Camera size={18} />
@@ -548,7 +548,7 @@ export default function DiseaseDetection() {
 
                 <button
                   type="button"
-                  className="btn-secondary"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-bg-input border border-border-theme text-text-main font-heading font-semibold text-[14.5px] rounded-sm cursor-pointer no-underline transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-primary-500 hover:text-primary-500 hover:bg-primary-500/8 hover:shadow-[0_6px_18px_rgba(16,185,129,0.15)] active:translate-y-0 active:scale-[0.98] max-md:min-h-[44px] max-md:text-[15px] max-md:w-full"
                   onClick={closeCamera}
                   style={{ width: "auto" }}
                 >
@@ -560,7 +560,7 @@ export default function DiseaseDetection() {
         )}
 
         {error && (
-          <div className="alert-box alert-error">
+          <div className="px-[18px] py-3.5 rounded-sm text-[14px] font-medium flex items-start gap-3 mt-4 bg-accent-error/12 border border-accent-error/30 text-accent-error">
             <AlertTriangle size={20} style={{ flexShrink: 0 }} />
             <div>
               <strong>Analysis Failed</strong>
@@ -755,7 +755,7 @@ export default function DiseaseDetection() {
 
       {historyLogs.length > 0 && (
         <div
-          className="glass-card"
+          className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400"
           style={{
             marginTop: "32px",
             padding: "24px",
@@ -902,7 +902,7 @@ export default function DiseaseDetection() {
                         <td style={{ padding: "12px", textAlign: "right" }}>
                           <button
                             type="button"
-                            className="btn-secondary"
+                            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-bg-input border border-border-theme text-text-main font-heading font-semibold text-[14.5px] rounded-sm cursor-pointer no-underline transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-primary-500 hover:text-primary-500 hover:bg-primary-500/8 hover:shadow-[0_6px_18px_rgba(16,185,129,0.15)] active:translate-y-0 active:scale-[0.98] max-md:min-h-[44px] max-md:text-[15px] max-md:w-full"
                             onClick={(e) => {
                               e.stopPropagation();
                               setExpandedLogId(isExpanded ? null : log.id);

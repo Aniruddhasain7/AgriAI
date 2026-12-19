@@ -4,7 +4,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from flask import Blueprint, request, jsonify
-from models_db import db, PredictionHistory
+from models_db import db, PredictionHistory, CropRecommendationHistory
 
 crop_bp = Blueprint("crop_recommend", __name__)
 
@@ -157,6 +157,22 @@ def recommend_crop():
 
     user_id = get_user_id_from_header()
     try:
+        crop_log = CropRecommendationHistory(
+            user_id=user_id,
+            nitrogen=values["nitrogen"],
+            phosphorus=values["phosphorus"],
+            potassium=values["potassium"],
+            temperature=values["temperature"],
+            humidity=values["humidity"],
+            ph=values["ph"],
+            rainfall=values["rainfall"],
+            recommended_crop=prediction,
+            confidence=confidence,
+            top_recommendations=json.dumps(top_recommendations),
+            source=source,
+        )
+        db.session.add(crop_log)
+
         log_entry = PredictionHistory(
             user_id=user_id,
             tool_type="crop_recommendation",
@@ -175,3 +191,24 @@ def recommend_crop():
         print("Failed to save crop recommendation log:", err)
 
     return jsonify(res_payload)
+
+
+@crop_bp.route("/history", methods=["GET"])
+def get_crop_history():
+    user_id = get_user_id_from_header()
+    try:
+        query = CropRecommendationHistory.query
+        if user_id is not None:
+            query = query.filter_by(user_id=user_id)
+        logs = query.order_by(CropRecommendationHistory.created_at.desc()).limit(20).all()
+        history_list = []
+        for log in logs:
+            item = log.to_dict()
+            try:
+                item["top_recommendations"] = json.loads(item["top_recommendations"]) if item.get("top_recommendations") else []
+            except (TypeError, ValueError):
+                item["top_recommendations"] = []
+            history_list.append(item)
+        return jsonify({"history": history_list})
+    except Exception as err:
+        return jsonify({"history": [], "error": str(err)}), 500

@@ -68,43 +68,19 @@ export default function SignupPage() {
     );
   }
 
-
   return (
-    <div
-      style={{
-        maxWidth: "1020px",
-        margin: "20px auto 0",
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
-        gap: "32px",
-        alignItems: "center",
-      }}
-    >
-      <div style={{ textAlign: "left" }}>
-        <div className="page-badge">
+    <div className="max-w-[1020px] mx-auto mt-5 grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(340px,1fr))] gap-8 items-center">
+      <div className="text-left">
+        <div className="inline-flex items-center gap-2 bg-primary-500/12 text-primary-500 text-[11.5px] md:text-[13px] font-semibold px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-full mb-3 border border-primary-500/20">
           <ShieldCheck size={14} />
           <span>Join 10,000+ Smart Farmers</span>
         </div>
-        <h1
-          style={{
-            fontSize: "36px",
-            fontWeight: 800,
-            marginBottom: "16px",
-            lineHeight: 1.2,
-          }}
-        >
+        <h1 className="text-[36px] font-extrabold mb-4 leading-[1.2]">
           Start Your AI Farming <br />
-          <span style={{ color: "var(--primary-500)" }}>Journey Free</span>
+          <span className="text-primary-500">Journey Free</span>
         </h1>
 
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "14px",
-            marginBottom: "28px",
-          }}
-        >
+        <div className="flex flex-col gap-3.5 mb-7">
           {[
             "Instant AI leaf disease diagnosis with treatment recommendations.",
             "FAO dataset crop yield predictor & live weather advisory.",
@@ -112,81 +88,52 @@ export default function SignupPage() {
           ].map((benefit, idx) => (
             <div
               key={idx}
-              style={{
-                display: "flex",
-                alignItems: "flex-start",
-                gap: "10px",
-                fontSize: "15px",
-                color: "var(--text-muted)",
-              }}
+              className="flex items-start gap-2.5 text-[15px] text-text-muted"
             >
               <CheckCircle2
                 size={20}
-                style={{
-                  color: "var(--primary-500)",
-                  flexShrink: 0,
-                  marginTop: "2px",
-                }}
+                className="text-primary-500 shrink-0 mt-0.5"
               />
               <span>{benefit}</span>
             </div>
           ))}
         </div>
 
-        <div
-          style={{
-            borderRadius: "var(--radius-md)",
-            overflow: "hidden",
-            border: "1px solid var(--border-color)",
-            boxShadow: "var(--shadow-md)",
-          }}
-        >
+        <div className="rounded-md overflow-hidden border border-border-theme shadow-[var(--shadow-md)]">
           <img
             src={heroImg}
             alt="Smart Farming"
-            style={{ width: "100%", maxHeight: "200px", objectFit: "cover" }}
+            className="w-full max-h-[200px] object-cover"
           />
         </div>
       </div>
 
-      <div className="glass-card" style={{ padding: "36px" }}>
-        <h2
-          style={{ fontSize: "24px", marginBottom: "8px", textAlign: "left" }}
-        >
+      <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400 !p-9">
+        <h2 className="text-[24px] mb-2 text-left">
           Create Free Account
         </h2>
-        <p
-          style={{
-            fontSize: "14px",
-            color: "var(--text-muted)",
-            marginBottom: "24px",
-            textAlign: "left",
-          }}
-        >
+        <p className="text-[14px] text-text-muted mb-6 text-left">
           Get instant access to all AgriAI prediction tools & smart advisories.
         </p>
 
         {error && (
-          <div
-            className="alert-box alert-error"
-            style={{ marginBottom: "20px", marginTop: "0" }}
-          >
-            <AlertTriangle size={18} style={{ flexShrink: 0 }} />
+          <div className="px-[18px] py-3.5 rounded-sm text-[14px] font-medium flex items-start gap-3 mt-4 bg-accent-error/12 border border-accent-error/30 text-accent-error !mb-5 !mt-0">
+            <AlertTriangle size={18} className="shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label className="form-label">
+          <div className="flex flex-col gap-2 mb-5 text-left">
+            <label className="text-[14px] font-semibold text-text-main flex items-center gap-1.5 [&_svg]:text-primary-500 [&_svg]:shrink-0">
               <User size={16} /> Full Name
             </label>
-            <div className="input-wrapper">
-              <User size={18} className="input-icon" />
+            <div className="relative flex items-center">
+              <User size={18} className="absolute left-3.5 text-text-muted pointer-events-none" />
               <input
                 type="text"
                 required
-                className="form-input input-with-icon"
+                className="w-full px-4 py-3 bg-bg-input border border-border-theme rounded-sm text-text-main font-sans text-[14.5px] outline-none transition-all duration-200 focus:border-border-focus focus:shadow-[0_0_0_3px_rgba(16,185,129,0.15)] max-md:min-h-[44px] max-md:text-[15px] !pl-11"
                 placeholder="John"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -194,16 +141,16 @@ export default function SignupPage() {
             </div>
           </div>
 
-          <div className="form-group">
-            <label className="form-label">
+          <div className="flex flex-col gap-2 mb-5 text-left">
+            <label className="text-[14px] font-semibold text-text-main flex items-center gap-1.5 [&_svg]:text-primary-500 [&_svg]:shrink-0">
               <Mail size={16} /> Email Address
             </label>
-            <div className="input-wrapper">
-              <Mail size={18} className="input-icon" />
+            <div className="relative flex items-center">
+              <Mail size={18} className="absolute left-3.5 text-text-muted pointer-events-none" />
               <input
                 type="email"
                 required
-                className="form-input input-with-icon"
+                className="w-full px-4 py-3 bg-bg-input border border-border-theme rounded-sm text-text-main font-sans text-[14.5px] outline-none transition-all duration-200 focus:border-border-focus focus:shadow-[0_0_0_3px_rgba(16,185,129,0.15)] max-md:min-h-[44px] max-md:text-[15px] !pl-11"
                 placeholder="farmer@agriai.com"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -211,23 +158,23 @@ export default function SignupPage() {
             </div>
           </div>
 
-          <div className="form-group">
-            <label className="form-label">
+          <div className="flex flex-col gap-2 mb-5 text-left">
+            <label className="text-[14px] font-semibold text-text-main flex items-center gap-1.5 [&_svg]:text-primary-500 [&_svg]:shrink-0">
               <Lock size={16} /> Password
             </label>
-            <div className="input-wrapper">
-              <Lock size={18} className="input-icon" />
+            <div className="relative flex items-center">
+              <Lock size={18} className="absolute left-3.5 text-text-muted pointer-events-none" />
               <input
                 type={showPassword ? "text" : "password"}
                 required
-                className="form-input input-with-icon input-with-action"
+                className="w-full px-4 py-3 bg-bg-input border border-border-theme rounded-sm text-text-main font-sans text-[14.5px] outline-none transition-all duration-200 focus:border-border-focus focus:shadow-[0_0_0_3px_rgba(16,185,129,0.15)] max-md:min-h-[44px] max-md:text-[15px] !pl-11 !pr-11"
                 placeholder="Create strong password"
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
               />
               <button
                 type="button"
-                className="password-toggle-btn"
+                className="absolute right-3 bg-transparent border-0 text-text-muted cursor-pointer inline-flex items-center justify-center p-1.5 rounded-sm transition-all duration-200 hover:text-primary-500 hover:bg-primary-500/8 active:scale-92"
                 onClick={() => setShowPassword(!showPassword)}
                 title={showPassword ? "Hide password" : "Show password"}
                 aria-label={showPassword ? "Hide password" : "Show password"}
@@ -237,35 +184,17 @@ export default function SignupPage() {
             </div>
           </div>
 
-          <button
-            type="submit"
-            className="btn-primary"
-            disabled={loading}
-            style={{ marginTop: "12px" }}
-          >
+          <button type="submit" className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px] mt-3" disabled={loading}>
             <span>Create Account & Get Started</span>
             <ArrowRight size={18} />
           </button>
         </form>
 
-        <div
-          style={{
-            marginTop: "24px",
-            paddingTop: "20px",
-            borderTop: "1px solid var(--border-color)",
-            textAlign: "center",
-            fontSize: "14px",
-            color: "var(--text-muted)",
-          }}
-        >
+        <div className="mt-6 pt-5 border-t border-border-theme text-center text-[14px] text-text-muted">
           Already registered?{" "}
           <Link
             to="/login"
-            style={{
-              color: "var(--primary-500)",
-              fontWeight: 700,
-              textDecoration: "none",
-            }}
+            className="text-primary-500 font-bold no-underline hover:underline"
           >
             Log In Here
           </Link>

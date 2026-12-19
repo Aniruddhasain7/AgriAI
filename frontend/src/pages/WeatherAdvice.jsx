@@ -255,26 +255,26 @@ export default function WeatherAdvice() {
 
   return (
     <div style={{ maxWidth: "860px", margin: "0 auto", width: "100%" }}>
-      <div className="page-header">
-        <div className="page-badge">
+      <div className="mb-4 sm:mb-5 md:mb-8 text-left">
+        <div className="inline-flex items-center gap-2 bg-primary-500/12 text-primary-500 text-[11.5px] md:text-[13px] font-semibold px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-full mb-3 border border-primary-500/20">
           <CloudSun size={14} />
           <span>{t("weather.badge", "Real-Time Meteo Telemetry")}</span>
         </div>
-        <h1 className="page-title">{t("weather.title", "Live Weather Advisory")}</h1>
-        <p className="page-subtitle">
+        <h1 className="text-[clamp(20px,6vw,24px)] sm:text-[26px] md:text-[32px] font-extrabold mb-2 text-text-main">{t("weather.title", "Live Weather Advisory")}</h1>
+        <p className="text-text-muted text-[13px] sm:text-[14px] md:text-[16px]">
           {t("weather.subtitle", "Micro-climate field radar with 3-day agronomic spraying and irrigation forecasts.")}
         </p>
       </div>
 
-      <div className="glass-card" style={{ width: "100%", boxSizing: "border-box" }}>
+      <div className="bg-bg-card border border-border-theme shadow-[var(--shadow-md)] backdrop-blur-xl rounded-sm sm:rounded-md p-3 sm:p-5 md:p-7 transition-all duration-250 ease-out hover:border-primary-400" style={{ width: "100%", boxSizing: "border-box" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginBottom: "24px" }}>
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "stretch" }}>
             <div ref={searchContainerRef} style={{ position: "relative", flex: "1 1 280px", minWidth: "0" }}>
-              <div className="input-wrapper" style={{ width: "100%" }}>
-                <Search size={18} className="input-icon" />
+              <div className="relative flex items-center" style={{ width: "100%" }}>
+                <Search size={18} className="absolute left-3.5 text-text-muted pointer-events-none" />
                 <input
                   type="text"
-                  className="form-input input-with-icon"
+                  className="w-full px-4 py-3 bg-bg-input border border-border-theme rounded-sm text-text-main font-sans text-[14.5px] outline-none transition-all duration-200 focus:border-border-focus focus:shadow-[0_0_0_3px_rgba(16,185,129,0.15)] max-md:min-h-[44px] max-md:text-[15px] !pl-11"
                   placeholder={t("weather.search_placeholder", "Search city, district, or farm location...")}
                   value={searchQuery}
                   onChange={(e) => {
@@ -380,7 +380,7 @@ export default function WeatherAdvice() {
 
             <button
               onClick={fetchCurrentLocation}
-              className="btn-primary"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px]"
               disabled={loading}
               style={{
                 display: "inline-flex",
@@ -396,7 +396,7 @@ export default function WeatherAdvice() {
             >
               {loading ? (
                 <>
-                  <RefreshCw size={18} className="spinner" />
+                  <RefreshCw size={18} className="animate-spin" />
                   <span>{t("weather.fetching", "Locating & Fetching...")}</span>
                 </>
               ) : (
@@ -410,7 +410,7 @@ export default function WeatherAdvice() {
         </div>
 
         {error && (
-          <div className="alert-box alert-error" style={{ marginBottom: "24px" }}>
+          <div className="px-[18px] py-3.5 rounded-sm text-[14px] font-medium flex items-start gap-3 mt-4 bg-accent-error/12 border border-accent-error/30 text-accent-error" style={{ marginBottom: "24px" }}>
             <AlertTriangle size={20} />
             <div style={{ flex: 1 }}>
               <strong>Weather Notice</strong>

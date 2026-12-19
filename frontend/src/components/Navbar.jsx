@@ -44,92 +44,33 @@ export default function Navbar() {
   };
 
   return (
-    <header
-      style={{
-        position: "sticky",
-        top: 0,
-        zIndex: 100,
-        background: "var(--bg-nav)",
-        backdropFilter: "blur(16px)",
-        WebkitBackdropFilter: "blur(16px)",
-        borderBottom: "1px solid var(--border-color)",
-      }}
-    >
-      <div
-        style={{
-          maxWidth: "1240px",
-          margin: "0 auto",
-          padding: "12px 20px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "12px",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+    <header className="sticky top-0 z-[100] bg-bg-nav backdrop-blur-xl border-b border-border-theme">
+      <div className="max-w-[1240px] mx-auto px-5 py-3 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-4">
           <Link
             to={isAuthenticated ? "/dashboard" : "/"}
             onClick={() => setMobileOpen(false)}
-            style={{
-              textDecoration: "none",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              flexShrink: 0,
-            }}
+            className="no-underline inline-flex items-center gap-2 shrink-0"
           >
             <img
               src={logoImg}
               alt="AgriAI Logo"
-              style={{
-                width: "34px",
-                height: "34px",
-                objectFit: "contain",
-                filter: "drop-shadow(0 3px 8px rgba(16, 185, 129, 0.28))",
-                flexShrink: 0,
-              }}
+              className="w-[34px] h-[34px] object-contain drop-shadow-[0_3px_8px_rgba(16,185,129,0.28)] shrink-0"
             />
-            <span
-              style={{
-                fontFamily: "Outfit, system-ui, sans-serif",
-                fontWeight: 800,
-                fontSize: "22px",
-                letterSpacing: "-0.5px",
-                color: "var(--text-main)",
-              }}
-            >
-              Agri<span style={{ color: "var(--primary-500)" }}>AI</span>
+            <span className="font-heading font-extrabold text-[22px] tracking-[-0.5px] text-text-main">
+              Agri<span className="text-primary-500">AI</span>
             </span>
           </Link>
 
           {isAuthenticated && !isDashboard && (
             <>
-              <div className="desktop-only" style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-                <div
-                  style={{
-                    width: "1px",
-                    height: "22px",
-                    background: "var(--border-color)",
-                  }}
-                />
+              <div className="hidden md:flex items-center gap-4">
+                <div className="w-px h-[22px] bg-border-theme" />
 
-                <nav style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <nav className="flex items-center gap-2">
                   <Link
                     to="/dashboard"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "6px",
-                      padding: "6px 14px",
-                      borderRadius: "var(--radius-sm)",
-                      textDecoration: "none",
-                      fontSize: "13.5px",
-                      fontWeight: 600,
-                      color: "var(--primary-500)",
-                      background: "rgba(16, 185, 129, 0.12)",
-                      border: "1px solid rgba(16, 185, 129, 0.25)",
-                      transition: "all 0.2s ease",
-                    }}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm no-underline text-[13.5px] font-semibold text-primary-500 bg-primary-500/12 border border-primary-500/25 transition-all duration-200 hover:bg-primary-500/20"
                   >
                     <ArrowLeft size={15} />
                     <span>{t("nav.dashboard")}</span>
@@ -140,20 +81,7 @@ export default function Navbar() {
               <Link
                 to="/dashboard"
                 aria-label="Back to Dashboard"
-                className="mobile-only"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "34px",
-                  height: "34px",
-                  borderRadius: "var(--radius-sm)",
-                  textDecoration: "none",
-                  color: "var(--primary-500)",
-                  background: "rgba(16, 185, 129, 0.12)",
-                  border: "1px solid rgba(16, 185, 129, 0.25)",
-                  flexShrink: 0,
-                }}
+                className="flex md:hidden items-center justify-center w-[34px] h-[34px] rounded-sm no-underline text-primary-500 bg-primary-500/12 border border-primary-500/25 shrink-0"
               >
                 <ArrowLeft size={16} />
               </Link>
@@ -161,69 +89,32 @@ export default function Navbar() {
           )}
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "10px", flexShrink: 0 }}>
+        <div className="flex items-center gap-2.5 shrink-0">
           <LanguageSwitcher />
           <ThemeToggle />
 
-          <div className="desktop-only">
+          <div className="hidden md:flex">
             {isAuthenticated ? (
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <div
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "6px",
-                    padding: "6px 14px",
-                    borderRadius: "var(--radius-full)",
-                    background: "var(--bg-input)",
-                    border: "1px solid var(--border-color)",
-                    fontSize: "13.5px",
-                    fontWeight: 600,
-                    color: "var(--text-main)",
-                  }}
-                >
-                  <UserIcon size={15} style={{ color: "var(--primary-500)" }} />
+              <div className="flex items-center gap-2.5">
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-bg-input border border-border-theme text-[13.5px] font-semibold text-text-main">
+                  <UserIcon size={15} className="text-primary-500" />
                   <span>{user?.name || t("nav.farmer", "Farmer")}</span>
                 </div>
 
                 <button
                   onClick={handleLogout}
                   title={t("nav.logout", "Log Out")}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "6px",
-                    padding: "7px 14px",
-                    borderRadius: "var(--radius-sm)",
-                    border: "1px solid var(--border-color)",
-                    background: "var(--bg-input)",
-                    color: "var(--accent-error)",
-                    cursor: "pointer",
-                    fontSize: "13.5px",
-                    fontWeight: 600,
-                  }}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-[7px] rounded-sm border border-border-theme bg-bg-input text-accent-error cursor-pointer text-[13.5px] font-semibold transition-colors hover:bg-accent-error/10 hover:border-accent-error"
                 >
                   <LogOut size={15} />
                   <span>{t("nav.logout", "Log Out")}</span>
                 </button>
               </div>
             ) : (
-              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <div className="flex items-center gap-2">
                 <Link
                   to="/login"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "6px",
-                    padding: "8px 14px",
-                    borderRadius: "var(--radius-sm)",
-                    border: "1px solid var(--border-color)",
-                    background: "var(--bg-input)",
-                    color: "var(--text-main)",
-                    textDecoration: "none",
-                    fontSize: "13.5px",
-                    fontWeight: 600,
-                  }}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm border border-border-theme bg-bg-input text-text-main no-underline text-[13.5px] font-semibold transition-colors hover:border-primary-500 hover:text-primary-500"
                 >
                   <LogIn size={15} />
                   <span>{t("nav.login", "Log In")}</span>
@@ -231,20 +122,7 @@ export default function Navbar() {
 
                 <Link
                   to="/signup"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "6px",
-                    padding: "8px 16px",
-                    borderRadius: "var(--radius-sm)",
-                    background:
-                      "linear-gradient(135deg, var(--primary-600) 0%, var(--primary-500) 100%)",
-                    color: "#ffffff",
-                    textDecoration: "none",
-                    fontSize: "13.5px",
-                    fontWeight: 700,
-                    boxShadow: "0 4px 14px rgba(16, 185, 129, 0.35)",
-                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-gradient-to-br from-primary-600 to-primary-500 text-white no-underline text-[13.5px] font-bold shadow-[0_4px_14px_rgba(16,185,129,0.35)] transition-all hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(16,185,129,0.45)]"
                 >
                   <UserPlus size={15} />
                   <span>{t("nav.signup", "Sign Up")}</span>
@@ -256,18 +134,7 @@ export default function Navbar() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
-            style={{
-              alignItems: "center",
-              justifyContent: "center",
-              width: "38px",
-              height: "38px",
-              background: "var(--bg-input)",
-              border: "1px solid var(--border-color)",
-              borderRadius: "var(--radius-sm)",
-              color: "var(--text-main)",
-              cursor: "pointer",
-            }}
-            className="mobile-only"
+            className="flex md:hidden items-center justify-center w-[38px] h-[38px] bg-bg-input border border-border-theme rounded-sm text-text-main cursor-pointer"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -275,38 +142,18 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div
-          style={{
-            padding: "16px 20px 24px",
-            background: "var(--bg-nav)",
-            borderBottom: "1px solid var(--border-color)",
-            display: "flex",
-            flexDirection: "column",
-            gap: "12px",
-          }}
-          className="mobile-only"
-        >
+        <div className="flex md:hidden flex-col gap-3 px-5 pt-4 pb-6 bg-bg-nav border-b border-border-theme">
           {isAuthenticated ? (
             <>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  fontWeight: 700,
-                  paddingBottom: "12px",
-                  borderBottom: "1px solid var(--border-color)",
-                }}
-              >
-                <UserIcon size={16} style={{ color: "var(--primary-500)" }} />
+              <div className="flex items-center gap-2 font-bold pb-3 border-b border-border-theme">
+                <UserIcon size={16} className="text-primary-500" />
                 <span>{user?.name || t("nav.farmer", "Farmer")}</span>
               </div>
 
               <Link
                 to="/dashboard"
                 onClick={() => setMobileOpen(false)}
-                className="btn-primary"
-                style={{ justifyContent: "flex-start", padding: "12px 16px" }}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px] !justify-start !px-4 !py-3"
               >
                 <LayoutDashboard size={18} />
                 <span>{t("nav.go_dashboard", "Go to Dashboard")}</span>
@@ -314,32 +161,18 @@ export default function Navbar() {
 
               <button
                 onClick={handleLogout}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  width: "100%",
-                  padding: "12px 16px",
-                  borderRadius: "var(--radius-sm)",
-                  border: "1px solid var(--border-color)",
-                  background: "rgba(239, 68, 68, 0.1)",
-                  color: "var(--accent-error)",
-                  cursor: "pointer",
-                  fontWeight: 600,
-                  fontSize: "14.5px",
-                }}
+                className="flex items-center gap-2.5 w-full px-4 py-3 rounded-sm border border-border-theme bg-accent-error/10 text-accent-error cursor-pointer font-semibold text-[14.5px] transition-colors hover:border-accent-error hover:bg-accent-error/15"
               >
                 <LogOut size={18} />
                 <span>{t("nav.logout", "Log Out")}</span>
               </button>
             </>
           ) : (
-            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            <div className="flex flex-col gap-2.5">
               <Link
                 to="/login"
                 onClick={() => setMobileOpen(false)}
-                className="btn-secondary"
-                style={{ width: "100%" }}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-bg-input border border-border-theme text-text-main font-heading font-semibold text-[14.5px] rounded-sm cursor-pointer no-underline transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-primary-500 hover:text-primary-500 hover:bg-primary-500/8 hover:shadow-[0_6px_18px_rgba(16,185,129,0.15)] active:translate-y-0 active:scale-[0.98] max-md:min-h-[44px] max-md:text-[15px] max-md:w-full w-full"
               >
                 <LogIn size={18} />
                 <span>{t("nav.login", "Log In")}</span>
@@ -348,8 +181,7 @@ export default function Navbar() {
               <Link
                 to="/signup"
                 onClick={() => setMobileOpen(false)}
-                className="btn-primary"
-                style={{ width: "100%" }}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary-600 to-primary-500 text-white font-heading font-bold text-[15px] border-0 rounded-sm cursor-pointer shadow-[0_4px_14px_rgba(16,185,129,0.3)] transition-all duration-250 ease-out w-full no-underline relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,185,129,0.45)] hover:from-primary-500 hover:to-primary-400 active:translate-y-0 active:scale-[0.98] active:shadow-[0_2px_8px_rgba(16,185,129,0.3)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none max-md:min-h-[44px]"
               >
                 <UserPlus size={18} />
                 <span>{t("nav.signup", "Sign Up")}</span>
@@ -358,16 +190,6 @@ export default function Navbar() {
           )}
         </div>
       )}
-
-      <style>{`
-        @media (min-width: 769px) {
-          .mobile-only { display: none !important; }
-        }
-        @media (max-width: 768px) {
-          .desktop-only { display: none !important; }
-          .mobile-only { display: flex !important; }
-        }
-      `}</style>
     </header>
   );
 }
