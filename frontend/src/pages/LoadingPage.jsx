@@ -1,32 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 export default function LoadingPage({
   title,
-  message,
   redirectTo,
   duration = 0,
-  showServerWakeupNotes = true,
 }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const [elapsed, setElapsed] = useState(0);
 
   const finalTitle = title || location?.state?.title || "AgriAI";
-  const initialMessage =
-    message ||
-    location?.state?.message ||
-    "Please wait while we prepare your session...";
   const targetRedirect = redirectTo || location?.state?.redirectTo;
   const finalDuration = location?.state?.duration ?? duration;
-
-  useEffect(() => {
-    if (!showServerWakeupNotes || targetRedirect) return;
-    const interval = setInterval(() => {
-      setElapsed((prev) => prev + 1);
-    }, 1000);
-    return () => clearInterval(interval);
-  }, [showServerWakeupNotes, targetRedirect]);
 
   useEffect(() => {
     if (targetRedirect) {
@@ -40,15 +25,6 @@ export default function LoadingPage({
       return () => clearTimeout(timer);
     }
   }, [targetRedirect, finalDuration, navigate]);
-
-  let dynamicMessage = initialMessage;
-  if (showServerWakeupNotes && !targetRedirect) {
-    if (elapsed >= 10) {
-      dynamicMessage = "Almost ready, finalizing your workspace...";
-    } else if (elapsed >= 4) {
-      dynamicMessage = "Connecting to server...";
-    }
-  }
 
   return (
     <div className="pro-fullscreen-loader">
@@ -161,7 +137,7 @@ export default function LoadingPage({
           font-weight: 700;
           letter-spacing: -0.02em;
           color: #0f172a;
-          margin: 0 0 8px 0;
+          margin: 0 0 24px 0;
         }
 
         [data-theme="dark"] .pro-brand-title {
@@ -170,19 +146,6 @@ export default function LoadingPage({
 
         .pro-brand-title span {
           color: #10b981;
-        }
-
-        .pro-status-text {
-          font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-          font-size: 0.875rem;
-          font-weight: 400;
-          color: #64748b;
-          margin: 0 0 28px 0;
-          line-height: 1.5;
-        }
-
-        [data-theme="dark"] .pro-status-text {
-          color: #94a3b8;
         }
 
         .pro-bar-track {
@@ -320,8 +283,6 @@ export default function LoadingPage({
             finalTitle
           )}
         </h2>
-
-        <p className="pro-status-text">{dynamicMessage}</p>
 
         <div className="pro-bar-track">
           <div className="pro-bar-fill" />

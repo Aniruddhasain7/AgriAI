@@ -196,10 +196,10 @@ def recommend_crop():
 @crop_bp.route("/history", methods=["GET"])
 def get_crop_history():
     user_id = get_user_id_from_header()
+    if user_id is None:
+        return jsonify({"history": [], "error": "Unauthorized"}), 401
     try:
-        query = CropRecommendationHistory.query
-        if user_id is not None:
-            query = query.filter_by(user_id=user_id)
+        query = CropRecommendationHistory.query.filter_by(user_id=user_id)
         logs = query.order_by(CropRecommendationHistory.created_at.desc()).limit(20).all()
         history_list = []
         for log in logs:

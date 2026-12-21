@@ -45,12 +45,7 @@ export default function LoginPage() {
   }
 
   if (loading) {
-    return (
-      <LoadingPage
-        title="AgriAI"
-        message="Authenticating your account... Please wait"
-      />
-    );
+    return <LoadingPage title="AgriAI" />;
   }
 
   return (

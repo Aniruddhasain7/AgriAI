@@ -7,10 +7,10 @@ auth_bp = Blueprint("auth", __name__)
 @auth_bp.route("/register", methods=["POST"])
 def register():
     data = request.get_json(silent=True) or {}
-    name = data.get("name", "").strip()
-    email = data.get("email", "").strip().lower()
-    password = data.get("password", "").strip()
-    farm_type = data.get("farmType", "Grain & Crops")
+    name = str(data.get("name") or "").strip()
+    email = str(data.get("email") or "").strip().lower()
+    password = str(data.get("password") or "").strip()
+    farm_type = str(data.get("farmType") or "Grain & Crops").strip() or "Grain & Crops"
 
     if not name or not email or not password:
         return jsonify({"error": "Fields 'name', 'email', and 'password' are required."}), 400
@@ -38,8 +38,8 @@ def register():
 @auth_bp.route("/login", methods=["POST"])
 def login():
     data = request.get_json(silent=True) or {}
-    email = data.get("email", "").strip().lower()
-    password = data.get("password", "").strip()
+    email = str(data.get("email") or "").strip().lower()
+    password = str(data.get("password") or "").strip()
 
     if not email or not password:
         return jsonify({"error": "Both 'email' and 'password' are required."}), 400

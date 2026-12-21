@@ -14,7 +14,7 @@ from routes.market import market_bp
 from routes.crop_recommend import crop_bp
 from routes.chatbot import chatbot_bp
 
-from urllib.parse import urlparse, urlunparse, quote_plus, unquote
+from urllib.parse import urlparse, urlunparse, quote, unquote
 
 basedir = os.path.abspath(os.path.dirname(__file__))
 load_dotenv(os.path.join(basedir, ".env"))
@@ -25,12 +25,15 @@ def sanitize_db_url(url_str):
     try:
         parsed = urlparse(url_str)
         if parsed.password:
+            raw_user = unquote(parsed.username or "")
             raw_pass = unquote(parsed.password)
-            quoted_pass = quote_plus(raw_pass)
-            user_part = parsed.username or ""
+            quoted_user = quote(raw_user, safe="")
+            quoted_pass = quote(raw_pass, safe="")
             host_part = parsed.hostname or ""
+            if ":" in host_part and not host_part.startswith("["):
+                host_part = f"[{host_part}]"
             port_part = f":{parsed.port}" if parsed.port else ""
-            netloc = f"{user_part}:{quoted_pass}@{host_part}{port_part}"
+            netloc = f"{quoted_user}:{quoted_pass}@{host_part}{port_part}"
             components = list(parsed)
             components[1] = netloc
             return urlunparse(components)
@@ -63,6 +66,7 @@ def create_app():
     app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
         "pool_pre_ping": True,
         "pool_recycle": 300,
+        "connect_args": {"connect_timeout": 10},
     }
     db.init_app(app)
 
@@ -126,10 +130,10 @@ def create_app():
                 user_id = int(auth_header.replace("Bearer agriai_token_", "").strip())
             except (ValueError, TypeError):
                 user_id = None
+        if user_id is None:
+            return jsonify({"history": [], "error": "Unauthorized"}), 401
         try:
-            query = PredictionHistory.query
-            if user_id is not None:
-                query = query.filter_by(user_id=user_id)
+            query = PredictionHistory.query.filter_by(user_id=user_id)
             if tool_type:
                 query = query.filter_by(tool_type=tool_type)
             logs = query.order_by(PredictionHistory.created_at.desc()).limit(20).all()

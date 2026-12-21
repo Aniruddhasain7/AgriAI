@@ -46,13 +46,19 @@ export default function WeatherAdvice() {
       return;
     }
 
+    let cancelled = false;
     const timer = setTimeout(async () => {
       const results = await api.searchLocation(searchQuery);
-      setSearchResults(results);
-      setShowDropdown(results.length > 0);
+      if (!cancelled) {
+        setSearchResults(results);
+        setShowDropdown(results.length > 0);
+      }
     }, 350);
 
-    return () => clearTimeout(timer);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [searchQuery]);
 
   const loadWeatherForCoords = async (lat, lon, label = "") => {

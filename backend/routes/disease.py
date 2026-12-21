@@ -245,10 +245,10 @@ def predict_disease():
 @disease_bp.route("/history", methods=["GET"])
 def get_disease_history():
     user_id = get_user_id_from_header()
+    if user_id is None:
+        return jsonify({"history": [], "error": "Unauthorized"}), 401
     try:
-        query = DiseaseHistory.query
-        if user_id:
-            query = query.filter_by(user_id=user_id)
+        query = DiseaseHistory.query.filter_by(user_id=user_id)
         logs = query.order_by(DiseaseHistory.created_at.desc()).limit(20).all()
         history_list = []
         for log in logs:

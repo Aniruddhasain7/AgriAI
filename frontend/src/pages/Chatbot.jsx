@@ -17,10 +17,9 @@ import {
   Bug,
 } from "lucide-react";
 
-const sessionId = crypto.randomUUID();
-
 export default function Chatbot() {
   const { t, i18n } = useTranslation();
+  const sessionIdRef = useRef(crypto.randomUUID());
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -69,6 +68,7 @@ export default function Chatbot() {
   const clearChat = () => {
     setMessages([]);
     setInput("");
+    sessionIdRef.current = crypto.randomUUID();
   };
 
   const sendMessage = async (textToSend) => {
@@ -82,7 +82,7 @@ export default function Chatbot() {
     try {
       const data = await api.sendChatMessage(
         messageText,
-        sessionId,
+        sessionIdRef.current,
         activeLanguage,
       );
       if (data.error) throw new Error(data.error);

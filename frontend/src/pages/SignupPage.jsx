@@ -60,12 +60,7 @@ export default function SignupPage() {
   }
 
   if (loading) {
-    return (
-      <LoadingPage
-        title="AgriAI"
-        message="Creating your account & preparing dashboard... Please wait"
-      />
-    );
+    return <LoadingPage title="AgriAI" />;
   }
 
   return (

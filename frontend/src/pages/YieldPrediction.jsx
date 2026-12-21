@@ -188,6 +188,7 @@ export default function YieldPrediction() {
                 <input
                   name="rainfall_mm"
                   type="number"
+                  step="any"
                   className="w-full px-4 py-3 bg-bg-input border border-border-theme rounded-sm text-text-main font-sans text-[14.5px] outline-none transition-all duration-200 focus:border-border-focus focus:shadow-[0_0_0_3px_rgba(16,185,129,0.15)] max-md:min-h-[44px] max-md:text-[15px] !pl-11"
                   placeholder="e.g. 1083"
                   value={form.rainfall_mm}
@@ -205,6 +206,7 @@ export default function YieldPrediction() {
                 <input
                   name="pesticides_tonnes"
                   type="number"
+                  step="any"
                   className="w-full px-4 py-3 bg-bg-input border border-border-theme rounded-sm text-text-main font-sans text-[14.5px] outline-none transition-all duration-200 focus:border-border-focus focus:shadow-[0_0_0_3px_rgba(16,185,129,0.15)] max-md:min-h-[44px] max-md:text-[15px] !pl-11"
                   placeholder="e.g. 750"
                   value={form.pesticides_tonnes}

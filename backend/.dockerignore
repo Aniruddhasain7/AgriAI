@@ -1,0 +1,17 @@
+.env
+.env.*
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+ENV/
+ml_training/
+models/disease_model.pth
+*.log
+.git/
+.gitignore
+.vscode/
+.idea/

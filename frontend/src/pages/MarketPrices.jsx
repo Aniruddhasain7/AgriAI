@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { api } from "../api/client";
 import {
@@ -633,6 +633,7 @@ export default function MarketPrices() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [chartViewMode, setChartViewMode] = useState("carousel");
   const [tableFilter, setTableFilter] = useState("all");
+  const cropRequestRef = useRef(0);
 
   const fetchPrediction = async (crop, mandi, p) => {
     if (!crop || !mandi) return;
@@ -663,7 +664,8 @@ export default function MarketPrices() {
           setSelectedCrop(defaultCrop);
 
           api.getMarketMandis(defaultCrop).then((mRes) => {
-            if (active && mRes?.mandis?.length > 0) {
+            if (!active) return;
+            if (mRes?.mandis?.length > 0) {
               setMandisList(mRes.mandis);
               const defaultMandi = mRes.mandis[0].market;
               setSelectedMandi(defaultMandi);
@@ -696,7 +698,9 @@ export default function MarketPrices() {
     setSelectedCrop(newCrop);
     setActiveSlide(0);
     setError("");
+    const requestId = ++cropRequestRef.current;
     api.getMarketMandis(newCrop).then((res) => {
+      if (requestId !== cropRequestRef.current) return;
       if (res?.mandis) {
         setMandisList(res.mandis);
         setSelectedMandi((prevMandi) => {

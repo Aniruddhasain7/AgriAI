@@ -2,7 +2,7 @@ let rawUrl = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").trim(
 if (!rawUrl.startsWith("http://") && !rawUrl.startsWith("https://")) {
   rawUrl = "https://" + rawUrl;
 }
-rawUrl = rawUrl.replace(/\/$/, "");
+rawUrl = rawUrl.replace(/\/+$/, "");
 if (!rawUrl.endsWith("/api")) {
   rawUrl += "/api";
 }
@@ -23,7 +23,10 @@ async function request(path, options = {}) {
     }
     return res.json();
   } catch (err) {
-    if (err.name === "TypeError" && err.message.includes("fetch")) {
+    if (
+      err.name === "TypeError" &&
+      /fetch|load failed|networkerror/i.test(err.message || "")
+    ) {
       throw new Error("Unable to connect to AgriAI server. Please check your connection and try again in a few seconds.", { cause: err });
     }
     throw err;
@@ -127,7 +130,10 @@ export const api = {
       }
       return res.json();
     } catch (err) {
-      if (err.name === "TypeError" && err.message.includes("fetch")) {
+      if (
+        err.name === "TypeError" &&
+        /fetch|load failed|networkerror/i.test(err.message || "")
+      ) {
         throw new Error("Unable to connect to AgriAI server.", { cause: err });
       }
       throw err;

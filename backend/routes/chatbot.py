@@ -1,4 +1,5 @@
 import os
+from collections import OrderedDict
 from groq import Groq
 from flask import Blueprint, request, jsonify
 
@@ -24,7 +25,8 @@ SYSTEM_INSTRUCTION = (
     "5. If a question is unrelated to agriculture, politely redirect to farming topics."
 )
 
-sessions: dict[str, list] = {}
+MAX_SESSIONS = 100
+sessions: OrderedDict[str, list] = OrderedDict()
 
 
 MODELS = [
@@ -35,9 +37,9 @@ MODELS = [
 @chatbot_bp.route("/message", methods=["POST"])
 def chat():
     data = request.get_json(silent=True) or {}
-    message = data.get("message", "").strip()
-    session_id = data.get("session_id", "default")
-    lang = data.get("lang", "English")
+    message = str(data.get("message") or "").strip()
+    session_id = str(data.get("session_id") or "default").strip() or "default"
+    lang = str(data.get("lang") or "English").strip() or "English"
 
     if not message:
         return jsonify({"error": "Field 'message' is required."}), 400
@@ -51,9 +53,13 @@ def chat():
         return jsonify({"error": "Failed to initialize Groq client. Please check GROQ_API_KEY."}), 500
 
     if session_id not in sessions:
+        while len(sessions) >= MAX_SESSIONS:
+            sessions.popitem(last=False)
         sessions[session_id] = [
             {"role": "system", "content": SYSTEM_INSTRUCTION}
         ]
+    else:
+        sessions.move_to_end(session_id)
 
     history = sessions[session_id]
     prompt = f"Respond in {lang}. Farmer's question: {message}"

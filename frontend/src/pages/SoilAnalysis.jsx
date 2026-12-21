@@ -78,6 +78,7 @@ export default function SoilAnalysis() {
                 <input
                   name="nitrogen"
                   type="number"
+                  step="any"
                   className="w-full px-4 py-3 bg-bg-input border border-border-theme rounded-sm text-text-main font-sans text-[14.5px] outline-none transition-all duration-200 focus:border-border-focus focus:shadow-[0_0_0_3px_rgba(16,185,129,0.15)] max-md:min-h-[44px] max-md:text-[15px] !pl-11"
                   placeholder="e.g. 45"
                   value={form.nitrogen}
@@ -96,6 +97,7 @@ export default function SoilAnalysis() {
                 <input
                   name="phosphorus"
                   type="number"
+                  step="any"
                   className="w-full px-4 py-3 bg-bg-input border border-border-theme rounded-sm text-text-main font-sans text-[14.5px] outline-none transition-all duration-200 focus:border-border-focus focus:shadow-[0_0_0_3px_rgba(16,185,129,0.15)] max-md:min-h-[44px] max-md:text-[15px] !pl-11"
                   placeholder="e.g. 25"
                   value={form.phosphorus}
@@ -114,6 +116,7 @@ export default function SoilAnalysis() {
                 <input
                   name="potassium"
                   type="number"
+                  step="any"
                   className="w-full px-4 py-3 bg-bg-input border border-border-theme rounded-sm text-text-main font-sans text-[14.5px] outline-none transition-all duration-200 focus:border-border-focus focus:shadow-[0_0_0_3px_rgba(16,185,129,0.15)] max-md:min-h-[44px] max-md:text-[15px] !pl-11"
                   placeholder="e.g. 35"
                   value={form.potassium}

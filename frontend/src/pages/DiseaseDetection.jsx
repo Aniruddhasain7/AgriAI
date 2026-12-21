@@ -89,6 +89,20 @@ export default function DiseaseDetection() {
     };
   }, []);
 
+  useEffect(() => {
+    if (cameraActive && videoRef.current && streamRef.current) {
+      videoRef.current.srcObject = streamRef.current;
+    }
+  }, [cameraActive]);
+
+  useEffect(() => {
+    return () => {
+      if (preview) {
+        URL.revokeObjectURL(preview);
+      }
+    };
+  }, [preview]);
+
   const clearSelection = () => {
     setFile(null);
     if (preview) {
@@ -157,11 +171,6 @@ export default function DiseaseDetection() {
       });
       streamRef.current = mediaStream;
       setCameraActive(true);
-      setTimeout(() => {
-        if (videoRef.current) {
-          videoRef.current.srcObject = mediaStream;
-        }
-      }, 150);
     } catch {
       setError(
         "Unable to access live camera. Please grant camera permission or select a photo file.",
