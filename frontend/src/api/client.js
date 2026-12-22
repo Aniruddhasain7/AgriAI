@@ -91,6 +91,14 @@ function calculateClientFarmingAdvice(tempC, precipMm, windKph, humidity) {
   }
   return advice;
 }
+export function getStoredUser() {
+  try {
+    const raw = localStorage.getItem("agriai_user");
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
 export const api = {
   ping: async () => {
     try {
@@ -112,33 +120,11 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     }),
-  getMe: () => request("/auth/me"),
-  detectDisease: async (formData) => {
-    const token = localStorage.getItem("agriai_token");
-    const headers = token ? { Authorization: `Bearer ${token}` } : {};
-    try {
-      const res = await fetch(`${BASE_URL}/disease/predict`, {
-        method: "POST",
-        headers,
-        body: formData,
-      });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({
-          error: `Server error (${res.status}). Failed to perform disease diagnosis.`
-        }));
-        throw new Error(err.error || err.message || "Disease detection failed");
-      }
-      return res.json();
-    } catch (err) {
-      if (
-        err.name === "TypeError" &&
-        /fetch|load failed|networkerror/i.test(err.message || "")
-      ) {
-        throw new Error("Unable to connect to AgriAI server.", { cause: err });
-      }
-      throw err;
-    }
-  },
+  detectDisease: (formData) =>
+    request("/disease/predict", {
+      method: "POST",
+      body: formData,
+    }),
   getDiseaseHistory: () => request("/disease/history"),
   predictYield: (payload) =>
     request("/yield/predict", {
@@ -288,15 +274,10 @@ export const api = {
     request("/market/commodities"),
   getMarketMandis: (crop) =>
     request(`/market/mandis?crop=${encodeURIComponent(crop)}`),
-  getMarketPrediction: (crop, mandi = "", period = 7, lang = "English", currentPrice = "") => {
-    let url = `/market/predict?crop=${encodeURIComponent(crop)}&mandi=${encodeURIComponent(mandi)}&period=${period}&lang=${encodeURIComponent(lang)}`;
-    if (currentPrice) url += `&current_price=${encodeURIComponent(currentPrice)}`;
-    return request(url);
-  },
-  getMarketTrend: (crop, lang = "English") =>
-    request(`/market/predict?crop=${encodeURIComponent(crop)}&lang=${encodeURIComponent(lang)}`),
-  getMarketForecast: (crop, mandi = "", period = 7, lang = "English") =>
-    request(`/market/predict?crop=${encodeURIComponent(crop)}&mandi=${encodeURIComponent(mandi)}&period=${period}&lang=${encodeURIComponent(lang)}`),
+  getMarketPrediction: (crop, mandi = "", period = 7) =>
+    request(
+      `/market/predict?crop=${encodeURIComponent(crop)}&mandi=${encodeURIComponent(mandi)}&period=${period}`
+    ),
   recommendCrop: (payload) =>
     request("/crop/recommend", {
       method: "POST",

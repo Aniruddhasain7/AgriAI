@@ -43,7 +43,6 @@ export default function SoilAnalysis() {
         potassium: Number(form.potassium),
         ph: Number(form.ph),
       });
-      if (data.error) throw new Error(data.error);
       setResult(data);
     } catch (err) {
       setError(err.message);

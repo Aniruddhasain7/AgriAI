@@ -4,6 +4,16 @@ from models_db import db, User
 auth_bp = Blueprint("auth", __name__)
 
 
+def get_user_id_from_header():
+    auth_header = request.headers.get("Authorization", "")
+    if auth_header.startswith("Bearer agriai_token_"):
+        try:
+            return int(auth_header.replace("Bearer agriai_token_", "").strip())
+        except (ValueError, TypeError):
+            return None
+    return None
+
+
 @auth_bp.route("/register", methods=["POST"])
 def register():
     data = request.get_json(silent=True) or {}
@@ -62,18 +72,15 @@ def login():
 
 @auth_bp.route("/me", methods=["GET"])
 def get_current_user():
-    auth_header = request.headers.get("Authorization", "")
-    if not auth_header.startswith("Bearer agriai_token_"):
-        return jsonify({"error": "Unauthorized or missing token."}), 401
+    user_id = get_user_id_from_header()
+    if user_id is None:
+        return jsonify({"error": "Unauthorized or missing or invalid token."}), 401
 
     try:
-        user_id = int(auth_header.replace("Bearer agriai_token_", "").strip())
         user = db.session.get(User, user_id)
         if not user:
             return jsonify({"error": "User not found."}), 404
         return jsonify({"user": user.to_dict()})
-    except (ValueError, TypeError):
-        return jsonify({"error": "Invalid authorization token format."}), 401
     except Exception as e:
         return jsonify({"error": f"Database error: {str(e)}"}), 500
 

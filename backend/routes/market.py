@@ -1,24 +1,19 @@
 import os
-import json
 from datetime import datetime, timedelta
 from flask import Blueprint, request, jsonify
 import joblib
 import pandas as pd
-import numpy as np
 
 market_bp = Blueprint("market", __name__)
 
-_ML_CACHE = {"model": None, "metadata": None, "loaded": False}
+_ML_CACHE = {"model": None, "loaded": False}
 
 
-def _get_ml_artifacts():
+def _get_model_artifact():
     if _ML_CACHE["loaded"]:
-        return _ML_CACHE["model"], _ML_CACHE["metadata"]
+        return _ML_CACHE["model"]
 
-    base_dir = os.path.dirname(__file__)
-    model_path = os.path.abspath(os.path.join(base_dir, "..", "models", "market_forecast_model.joblib"))
-    meta_path = os.path.abspath(os.path.join(base_dir, "..", "models", "market_metadata.json"))
-
+    model_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "models", "market_forecast_model.joblib"))
     if os.path.exists(model_path):
         try:
             _ML_CACHE["model"] = joblib.load(model_path)
@@ -26,21 +21,13 @@ def _get_ml_artifacts():
             print(f"[Market ML] Error loading model: {e}")
             _ML_CACHE["model"] = None
 
-    if os.path.exists(meta_path):
-        try:
-            with open(meta_path, "r", encoding="utf-8") as f:
-                _ML_CACHE["metadata"] = json.load(f)
-        except Exception as e:
-            print(f"[Market ML] Error loading metadata: {e}")
-            _ML_CACHE["metadata"] = None
-
     _ML_CACHE["loaded"] = True
-    return _ML_CACHE["model"], _ML_CACHE["metadata"]
+    return _ML_CACHE["model"]
 
 
 @market_bp.route("/commodities", methods=["GET"])
 def get_commodities():
-    model_artifact, _ = _get_ml_artifacts()
+    model_artifact = _get_model_artifact()
     if not model_artifact or "latest_state" not in model_artifact:
         return jsonify({"commodities": [], "count": 0})
 
@@ -69,7 +56,7 @@ def get_commodities():
 @market_bp.route("/mandis", methods=["GET"])
 def get_mandis():
     crop = request.args.get("crop", "").strip()
-    model_artifact, _ = _get_ml_artifacts()
+    model_artifact = _get_model_artifact()
 
     if not model_artifact or "latest_state" not in model_artifact or not crop:
         return jsonify({"mandis": [], "count": 0})
@@ -113,7 +100,7 @@ def predict_price():
     except Exception:
         period = 7
 
-    model_artifact, _ = _get_ml_artifacts()
+    model_artifact = _get_model_artifact()
     if not model_artifact or "latest_state" not in model_artifact:
         return jsonify({"error": "Market ML model data not loaded."}), 500
 

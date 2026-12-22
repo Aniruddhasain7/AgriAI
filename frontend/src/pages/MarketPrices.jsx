@@ -32,8 +32,6 @@ function BarChart({
 }) {
   const { t } = useTranslation();
   const [tooltip, setTooltip] = useState(null);
-  const [internalSlide, setInternalSlide] = useState(0);
-  const [internalMode, setInternalMode] = useState("carousel");
 
   if (!data || data.length === 0) return null;
 
@@ -41,10 +39,10 @@ function BarChart({
   const isMultiSlide = data.length > SLIDE_SIZE;
   const totalSlides = Math.ceil(data.length / SLIDE_SIZE);
 
-  const curSlide = setActiveSlide ? activeSlide : internalSlide;
-  const setCurSlide = setActiveSlide || setInternalSlide;
-  const curMode = setViewMode ? viewMode : internalMode;
-  const setCurMode = setViewMode || setInternalMode;
+  const curSlide = activeSlide;
+  const setCurSlide = setActiveSlide;
+  const curMode = viewMode;
+  const setCurMode = setViewMode;
 
   const isCarousel = curMode === "carousel" && isMultiSlide;
   const visibleData = isCarousel
@@ -641,7 +639,6 @@ export default function MarketPrices() {
     setError("");
     try {
       const data = await api.getMarketPrediction(crop, mandi, p);
-      if (data.error) throw new Error(data.error);
       setResult(data);
     } catch (err) {
       setError(err.message || "Failed to load price prediction.");
@@ -1083,9 +1080,7 @@ export default function MarketPrices() {
                 }}
               >
                 {t("market.target_window", "Target Window")}: {result.peak_date} ({t("market.th_day", "Day")}{" "}
-                {result.forecast_prices
-                  ? result.forecast_prices.indexOf(peakPrice) + 1
-                  : String(result.peak_day || "").replace("Day ", "")})
+                {String(result.peak_day || "").replace("Day ", "")})
               </div>
             </div>
           </div>

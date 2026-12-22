@@ -81,7 +81,6 @@ export default function CropRecommendation() {
         Object.entries(form).map(([k, v]) => [k, Number(v)]),
       );
       const data = await api.recommendCrop(numericForm);
-      if (data.error) throw new Error(data.error);
       setResult(data);
       fetchHistory();
     } catch (err) {

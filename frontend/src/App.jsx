@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
@@ -12,7 +12,6 @@ import Chatbot from "./pages/Chatbot";
 import SoilAnalysis from "./pages/SoilAnalysis";
 import MarketPrices from "./pages/MarketPrices";
 import CropRecommendation from "./pages/CropRecommendation";
-import LoadingPage from "./pages/LoadingPage";
 import { api } from "./api/client";
 
 function ProtectedRoute({ children }) {
@@ -25,17 +24,14 @@ function ProtectedRoute({ children }) {
 }
 
 function AppContent() {
-  const location = useLocation();
-  const hideNavbar = location.pathname === "/loading";
-
   useEffect(() => {
     api.ping();
   }, []);
 
   return (
     <>
-      {!hideNavbar && <Navbar />}
-      <main className={hideNavbar ? "" : "flex-1 max-w-[1240px] w-full mx-auto px-3 pb-10 pt-3 sm:px-4 sm:pb-12 sm:pt-4 md:px-6 md:pb-16 md:pt-8"}>
+      <Navbar />
+      <main className="flex-1 max-w-[1240px] w-full mx-auto px-3 pb-10 pt-3 sm:px-4 sm:pb-12 sm:pt-4 md:px-6 md:pb-16 md:pt-8">
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
@@ -104,7 +100,6 @@ function AppContent() {
               </ProtectedRoute>
             }
           />
-          <Route path="/loading" element={<LoadingPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

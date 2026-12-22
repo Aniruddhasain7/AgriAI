@@ -11,11 +11,9 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [isAlreadyAuth] = useState(() => {
-    const token = localStorage.getItem("agriai_token");
-    const user = localStorage.getItem("agriai_user");
-    return Boolean(token && user);
-  });
+  const isAlreadyAuth = Boolean(
+    localStorage.getItem("agriai_token") && localStorage.getItem("agriai_user")
+  );
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -27,8 +25,6 @@ export default function LoginPage() {
         email: form.email,
         password: form.password,
       });
-
-      if (data.error) throw new Error(data.error);
 
       localStorage.setItem("agriai_token", data.token);
       localStorage.setItem("agriai_user", JSON.stringify(data.user));

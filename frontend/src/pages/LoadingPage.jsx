@@ -1,30 +1,5 @@
-import { useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-
-export default function LoadingPage({
-  title,
-  redirectTo,
-  duration = 0,
-}) {
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  const finalTitle = title || location?.state?.title || "AgriAI";
-  const targetRedirect = redirectTo || location?.state?.redirectTo;
-  const finalDuration = location?.state?.duration ?? duration;
-
-  useEffect(() => {
-    if (targetRedirect) {
-      if (finalDuration <= 0) {
-        navigate(targetRedirect, { replace: true });
-        return;
-      }
-      const timer = setTimeout(() => {
-        navigate(targetRedirect, { replace: true });
-      }, finalDuration);
-      return () => clearTimeout(timer);
-    }
-  }, [targetRedirect, finalDuration, navigate]);
+export default function LoadingPage({ title = "AgriAI" }) {
+  const finalTitle = title;
 
   return (
     <div className="pro-fullscreen-loader">

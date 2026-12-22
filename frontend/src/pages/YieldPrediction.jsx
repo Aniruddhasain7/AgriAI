@@ -103,7 +103,6 @@ export default function YieldPrediction() {
         pesticides_tonnes: Number(form.pesticides_tonnes),
         avg_temp: Number(form.avg_temp),
       });
-      if (data.error) throw new Error(data.error);
       setResult(data);
       fetchHistory();
     } catch (err) {

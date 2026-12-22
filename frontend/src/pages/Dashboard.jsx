@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { getStoredUser } from "../api/client";
 import {
   Scan,
   TrendingUp,
@@ -97,20 +98,11 @@ export default function Dashboard() {
   const { t, i18n } = useTranslation();
   const [activeCategory, setActiveCategory] = useState("all");
 
-  const storedUserRaw = localStorage.getItem("agriai_user");
-  let userName = t("nav.farmer", "Farmer Partner");
-  try {
-    if (storedUserRaw) {
-      const parsed = JSON.parse(storedUserRaw);
-      userName =
-        parsed.name ||
-        parsed.username ||
-        parsed.email?.split("@")[0] ||
-        t("nav.farmer", "Farmer Partner");
-    }
-  } catch {
-    userName = t("nav.farmer", "Farmer Partner");
-  }
+  const parsed = getStoredUser();
+  const userName =
+    parsed?.name ||
+    parsed?.email?.split("@")[0] ||
+    t("nav.farmer", "Farmer Partner");
 
   const localeMap = { en: "en-US", hi: "hi-IN", bn: "bn-BD" };
   const currentLang = i18n.language?.split("-")[0] || "en";

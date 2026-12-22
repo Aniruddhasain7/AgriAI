@@ -7,6 +7,7 @@ from PIL import Image
 from flask import Blueprint, request, jsonify
 from werkzeug.utils import secure_filename
 from models_db import db, DiseaseHistory
+from routes.auth import get_user_id_from_header
 
 disease_bp = Blueprint("disease", __name__)
 
@@ -63,41 +64,21 @@ def get_advice_for_label(label: str) -> str:
     return "Consult a local agronomist or agricultural extension service for detailed treatment recommendations."
 
 
-def get_user_id_from_header():
-    auth_header = request.headers.get("Authorization", "")
-    if auth_header.startswith("Bearer agriai_token_"):
-        try:
-            return int(auth_header.replace("Bearer agriai_token_", "").strip())
-        except (ValueError, TypeError):
-            return None
-    return None
-
-
 def load_tflite_interpreter(model_path: str):
     if not os.path.exists(model_path):
         return None, None, None
 
-    for mod_name, attr_name in [
-        ("ai_edge_litert.interpreter", "Interpreter"),
-        ("tflite_runtime.interpreter", "Interpreter"),
-        ("tensorflow.lite", "Interpreter"),
-    ]:
-        try:
-            import importlib
-            mod = importlib.import_module(mod_name)
-            Interpreter = getattr(mod, attr_name, None)
-            if Interpreter is not None:
-                interp = Interpreter(model_path=model_path)
-                interp.allocate_tensors()
-                in_details = interp.get_input_details()
-                out_details = interp.get_output_details()
-                print(f"Disease Detection: Successfully loaded TFLite model from {model_path} via {mod_name}")
-                return interp, in_details, out_details
-        except Exception:
-            continue
-
-    print(f"Warning: Could not initialize TFLite interpreter for {model_path}")
-    return None, None, None
+    try:
+        from ai_edge_litert.interpreter import Interpreter
+        interp = Interpreter(model_path=model_path)
+        interp.allocate_tensors()
+        in_details = interp.get_input_details()
+        out_details = interp.get_output_details()
+        print(f"Disease Detection: Successfully loaded TFLite model from {model_path}")
+        return interp, in_details, out_details
+    except Exception as err:
+        print(f"Warning: Could not initialize TFLite interpreter for {model_path}: {err}")
+        return None, None, None
 
 
 if os.path.exists(CLASS_INDEX_PATH):
@@ -114,23 +95,7 @@ if os.path.exists(CLASS_INDEX_PATH):
 
 _tflite_interpreter, _tflite_input_details, _tflite_output_details = load_tflite_interpreter(TFLITE_MODEL_PATH)
 
-MOCK_CLASSES = [
-    {"label": "Pepper__bell___Bacterial_spot", "advice": "Apply copper-maneb bactericide spray; avoid overhead irrigation; rotate crops on a 2–3 year cycle."},
-    {"label": "Pepper__bell___healthy", "advice": "Bell pepper plant is healthy! Maintain consistent soil moisture and inspect regularly for aphids."},
-    {"label": "Potato___Early_blight", "advice": "Apply chlorothalonil, mancozeb, or copper fungicide; remove infected lower foliage and practice crop rotation."},
-    {"label": "Potato___Late_blight", "advice": "Apply systemic fungicide (mancozeb/cymoxanil/copper); destroy infected tubers and vines to prevent rapid field spread."},
-    {"label": "Potato___healthy", "advice": "Potato crop is healthy! Maintain good soil hilling and avoid waterlogging."},
-    {"label": "Tomato_Bacterial_spot", "advice": "Apply copper bactericide mixed with mancozeb; avoid working in fields when plants are wet."},
-    {"label": "Tomato_Early_blight", "advice": "Apply copper or chlorothalonil fungicide; prune lower leaf suckers; apply mulch around base."},
-    {"label": "Tomato_Late_blight", "advice": "Apply systemic copper or mancozeb fungicide immediately; destroy heavily infected foliage to stop outbreak."},
-    {"label": "Tomato_Leaf_Mold", "advice": "Enhance greenhouse ventilation and lower humidity; avoid foliage wetting; apply copper fungicide."},
-    {"label": "Tomato_Septoria_leaf_spot", "advice": "Remove infected lower leaves; apply preventative chlorothalonil or copper spray; keep garden weed-free."},
-    {"label": "Tomato_Spider_mites_Two_spotted_spider_mite", "advice": "Spray with neem oil, insecticidal soap, or miticide; increase humidity; release predatory mites."},
-    {"label": "Tomato__Target_Spot", "advice": "Apply chlorothalonil or azoxystrobin fungicide; prune lower branches for canopy airflow."},
-    {"label": "Tomato__Tomato_YellowLeaf__Curl_Virus", "advice": "Control whitefly vector with sticky traps or insecticidal soap; remove and isolate infected plants."},
-    {"label": "Tomato__Tomato_mosaic_virus", "advice": "Remove and burn infected plants; disinfect tools and hands; control aphid and leafhopper vectors."},
-    {"label": "Tomato_healthy", "advice": "Tomato plant is healthy! Continue regular staking, pruning, and consistent drip irrigation."}
-]
+MOCK_LABELS = [k for k in DISEASE_ADVICE_MAP if k != "healthy"]
 
 
 def allowed_file(filename):
@@ -139,10 +104,9 @@ def allowed_file(filename):
 
 def mock_predict(image_bytes: bytes):
     digest = hashlib.sha256(image_bytes).hexdigest()
-    idx = int(digest, 16) % len(MOCK_CLASSES)
+    label = MOCK_LABELS[int(digest, 16) % len(MOCK_LABELS)]
     confidence = 70 + (int(digest[:4], 16) % 30)
-    result = MOCK_CLASSES[idx]
-    return {"label": result["label"], "confidence": float(confidence), "advice": result["advice"]}
+    return {"label": label, "confidence": float(confidence), "advice": DISEASE_ADVICE_MAP[label]}
 
 
 def predict_tflite(image_bytes: bytes):
@@ -234,7 +198,6 @@ def predict_disease():
     return jsonify({
         "filename": filename,
         "prediction": prediction["label"],
-        "class_name": prediction["label"],
         "confidence_percent": prediction["confidence"],
         "recommended_action": rec_action,
         "top_3": prediction.get("top_3", []),

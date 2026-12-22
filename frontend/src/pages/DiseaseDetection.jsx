@@ -71,7 +71,8 @@ export default function DiseaseDetection() {
 
   useEffect(() => {
     let isMounted = true;
-    api.getDiseaseHistory()
+    api
+      .getDiseaseHistory()
       .then((data) => {
         if (isMounted && data && Array.isArray(data.history)) {
           setHistoryLogs(data.history);
@@ -215,7 +216,6 @@ export default function DiseaseDetection() {
     formData.append("image", file);
     try {
       const data = await api.detectDisease(formData);
-      if (data.error) throw new Error(data.error);
       setResult(data);
       fetchHistory();
     } catch (err) {
@@ -621,7 +621,7 @@ export default function DiseaseDetection() {
                     color: "var(--primary-500)",
                   }}
                 >
-                  {formatDiseaseName(result.class_name || result.prediction)}
+                  {formatDiseaseName(result.prediction)}
                 </p>
               </div>
 
@@ -643,11 +643,7 @@ export default function DiseaseDetection() {
                   Confidence Score
                 </p>
                 <p style={{ fontSize: "17px", fontWeight: 700 }}>
-                  {result.confidence_percent ??
-                    (result.confidence != null
-                      ? (result.confidence * 100).toFixed(1)
-                      : "N/A")}
-                  %
+                  {result.confidence_percent ?? "N/A"}%
                 </p>
               </div>
             </div>
@@ -716,7 +712,7 @@ export default function DiseaseDetection() {
               </div>
             )}
 
-            {(result.treatment || result.recommended_action) && (
+            {result.recommended_action && (
               <div
                 style={{
                   padding: "20px",
@@ -745,7 +741,7 @@ export default function DiseaseDetection() {
                     lineHeight: 1.6,
                   }}
                 >
-                  {result.treatment || result.recommended_action}
+                  {result.recommended_action}
                 </p>
               </div>
             )}

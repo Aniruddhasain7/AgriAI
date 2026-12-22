@@ -68,7 +68,6 @@ export default function WeatherAdvice() {
 
     try {
       const data = await api.getWeatherAdvice(lat, lon);
-      if (data.error) throw new Error(data.error);
       setResult(data);
       setLocationName(label || `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`);
     } catch (e) {

@@ -14,15 +14,7 @@ import { useState } from "react";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
 import logoImg from "../assets/logo.png";
-
-const getStoredUser = () => {
-  try {
-    const u = localStorage.getItem("agriai_user");
-    return u ? JSON.parse(u) : null;
-  } catch {
-    return null;
-  }
-};
+import { getStoredUser } from "../api/client";
 
 export default function Navbar() {
   const { t } = useTranslation();

@@ -4,6 +4,7 @@ import joblib
 import pandas as pd
 from flask import Blueprint, request, jsonify
 from models_db import db, PredictionHistory
+from routes.auth import get_user_id_from_header
 
 yield_bp = Blueprint("yield_predict", __name__)
 
@@ -14,21 +15,6 @@ if os.path.exists(MODEL_PATH):
         _model = joblib.load(MODEL_PATH)
     except Exception as err:
         print("Warning: Could not load yield_model.joblib, using fallback engine:", err)
-
-SUPPORTED_CROPS = [
-    "Maize", "Potatoes", "Rice, paddy", "Sorghum", "Soybeans",
-    "Wheat", "Cassava", "Sweet potatoes", "Plantains and others", "Yams",
-]
-
-
-def get_user_id_from_header():
-    auth_header = request.headers.get("Authorization", "")
-    if auth_header.startswith("Bearer agriai_token_"):
-        try:
-            return int(auth_header.replace("Bearer agriai_token_", "").strip())
-        except (ValueError, TypeError):
-            return None
-    return None
 
 
 def formula_fallback(rainfall, pesticides, temp):
@@ -79,7 +65,6 @@ def predict_yield():
         "item": item,
         "year": year,
         "estimated_yield_tons_per_hectare": per_hectare,
-        "supported_crops": SUPPORTED_CROPS,
     }
 
     user_id = get_user_id_from_header()

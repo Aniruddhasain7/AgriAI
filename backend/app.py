@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 from werkzeug.exceptions import HTTPException
 
 from models_db import db, User, PredictionHistory
-from routes.auth import auth_bp
+from routes.auth import auth_bp, get_user_id_from_header
 from routes.disease import disease_bp
 from routes.yield_predict import yield_bp
 from routes.soil import soil_bp
@@ -94,18 +94,13 @@ def create_app():
     app.register_blueprint(crop_bp, url_prefix="/api/crop")
     app.register_blueprint(chatbot_bp, url_prefix="/api/chatbot")
 
-    @app.errorhandler(500)
-    def handle_500(err):
-        db.session.rollback()
-        original_err = getattr(err, "original_exception", err)
-        return jsonify({"error": f"Internal Server Error: {str(original_err)}"}), 500
-
     @app.errorhandler(Exception)
     def handle_exception(err):
         db.session.rollback()
         if isinstance(err, HTTPException):
             return jsonify({"error": err.description}), err.code
-        return jsonify({"error": f"Server error: {str(err)}"}), 500
+        original_err = getattr(err, "original_exception", err)
+        return jsonify({"error": f"Server error: {str(original_err)}"}), 500
 
     @app.route("/", methods=["GET"])
     def root():
@@ -123,13 +118,7 @@ def create_app():
     @app.route("/api/predictions/history", methods=["GET"])
     def get_predictions_history():
         tool_type = request.args.get("tool", "")
-        auth_header = request.headers.get("Authorization", "")
-        user_id = None
-        if auth_header.startswith("Bearer agriai_token_"):
-            try:
-                user_id = int(auth_header.replace("Bearer agriai_token_", "").strip())
-            except (ValueError, TypeError):
-                user_id = None
+        user_id = get_user_id_from_header()
         if user_id is None:
             return jsonify({"history": [], "error": "Unauthorized"}), 401
         try:

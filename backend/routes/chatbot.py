@@ -7,10 +7,9 @@ chatbot_bp = Blueprint("chatbot", __name__)
 
 _client = None
 
-def _get_client():
+def _get_client(api_key):
     global _client
-    api_key = os.environ.get("GROQ_API_KEY")
-    if _client is None and api_key:
+    if _client is None:
         _client = Groq(api_key=api_key)
     return _client
 
@@ -48,7 +47,7 @@ def chat():
     if not api_key:
         return jsonify({"error": "GROQ_API_KEY not configured on the server."}), 500
 
-    client = _get_client()
+    client = _get_client(api_key)
     if not client:
         return jsonify({"error": "Failed to initialize Groq client. Please check GROQ_API_KEY."}), 500
 

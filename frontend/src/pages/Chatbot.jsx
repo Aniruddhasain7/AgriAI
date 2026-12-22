@@ -85,7 +85,6 @@ export default function Chatbot() {
         sessionIdRef.current,
         activeLanguage,
       );
-      if (data.error) throw new Error(data.error);
       setMessages((prev) => [...prev, { role: "bot", text: data.reply }]);
     } catch {
       setMessages((prev) => [
