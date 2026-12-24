@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import LandingPage from "./pages/LandingPage";
@@ -12,7 +11,6 @@ import Chatbot from "./pages/Chatbot";
 import SoilAnalysis from "./pages/SoilAnalysis";
 import MarketPrices from "./pages/MarketPrices";
 import CropRecommendation from "./pages/CropRecommendation";
-import { api } from "./api/client";
 
 function ProtectedRoute({ children }) {
   const token = localStorage.getItem("agriai_token");
@@ -23,13 +21,9 @@ function ProtectedRoute({ children }) {
   return children;
 }
 
-function AppContent() {
-  useEffect(() => {
-    api.ping();
-  }, []);
-
+export default function App() {
   return (
-    <>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <Navbar />
       <main className="flex-1 max-w-[1240px] w-full mx-auto px-3 pb-10 pt-3 sm:px-4 sm:pb-12 sm:pt-4 md:px-6 md:pb-16 md:pt-8">
         <Routes>
@@ -103,14 +97,6 @@ function AppContent() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-    </>
-  );
-}
-
-export default function App() {
-  return (
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-      <AppContent />
     </BrowserRouter>
   );
 }

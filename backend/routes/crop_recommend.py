@@ -131,26 +131,27 @@ def recommend_crop():
     }
 
     user_id = get_user_id_from_header()
-    try:
-        crop_log = CropRecommendationHistory(
-            user_id=user_id,
-            nitrogen=values["nitrogen"],
-            phosphorus=values["phosphorus"],
-            potassium=values["potassium"],
-            temperature=values["temperature"],
-            humidity=values["humidity"],
-            ph=values["ph"],
-            rainfall=values["rainfall"],
-            recommended_crop=prediction,
-            confidence=confidence,
-            top_recommendations=json.dumps(top_recommendations),
-            source=source,
-        )
-        db.session.add(crop_log)
-        db.session.commit()
-    except Exception as err:
-        db.session.rollback()
-        print("Failed to save crop recommendation log:", err)
+    if user_id is not None:
+        try:
+            crop_log = CropRecommendationHistory(
+                user_id=user_id,
+                nitrogen=values["nitrogen"],
+                phosphorus=values["phosphorus"],
+                potassium=values["potassium"],
+                temperature=values["temperature"],
+                humidity=values["humidity"],
+                ph=values["ph"],
+                rainfall=values["rainfall"],
+                recommended_crop=prediction,
+                confidence=confidence,
+                top_recommendations=json.dumps(top_recommendations),
+                source=source,
+            )
+            db.session.add(crop_log)
+            db.session.commit()
+        except Exception as err:
+            db.session.rollback()
+            print("Failed to save crop recommendation log:", err)
 
     return jsonify(res_payload)
 

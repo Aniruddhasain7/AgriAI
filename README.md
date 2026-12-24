@@ -29,7 +29,7 @@
 - **🌱 AI Crop Recommendation** — Recommends the best-suited crop and top-3 alternatives using a Random Forest Classifier (`crop_model.joblib`) based on N-P-K, pH, temperature, humidity, and rainfall.
 - **🧪 Soil Nutrient & pH Analyzer** — Evaluates N-P-K and pH test inputs with a rule-based engine to suggest targeted fertilizer and amendment (lime/gypsum) dosages.
 - **☀️ Weather & Spraying Advisory** — Pulls live weather and a 3-day forecast from Open-Meteo (GPS or search) and rates spraying windows (`Optimal`, `Marginal`, or `Avoid`).
-- **📈 Mandi Market Price Forecasting** — Forecasts 7, 14, or 30-day APMC mandi prices (`₹/quintal`) for 100+ commodities via `market_forecast_model.joblib`, with interactive charts, peak-price windows, and `HOLD` / `SELL NOW` / `MONITOR MARKET` advice.
+- **📈 Mandi Market Price Forecasting** — Forecasts 7, 14, or 30-day state-level commodity prices (`₹/quintal`) for ~290 commodities across 31 Indian states/UTs via a log-return XGBoost forecaster (`market_forecast_model.joblib`, trained on 2021–2026 AGMARKNET data), with interactive charts, peak-price windows, and `HOLD` / `SELL NOW` / `MONITOR MARKET` advice.
 - **💬 Multilingual AI Chatbot** — Conversational farming assistant powered by Groq AI (`openai/gpt-oss-120b` / `20b` fallback) supporting English, Hindi (हिंदी), and Bengali (বাংলা).
 - **🛡️ Auth, History & Adaptive UI** — PBKDF2 authentication with Bearer tokens, PostgreSQL prediction, crop recommendation & scan history, EN/HI/BN localization (`i18next`), and Light/Dark mode.
 
@@ -48,8 +48,8 @@
 | **Backend Core**            | Flask                   | `v3.0.3`             | Python micro-framework for RESTful API                                                          |
 | **ML Inference**            | LiteRT (ai-edge-litert) | `>=2.0.0`            | Lightweight TensorFlow Lite inference engine for Custom Deep CNN disease model (`~19 MB` model) |
 | **Model Training & Export** | TensorFlow              | `v2.16+`             | Custom Deep CNN architecture on PlantVillage dataset & TFLite export                            |
-| **Machine Learning**        | Scikit-Learn            | `v1.6.1`             | Random Forest Crop Yield, Crop Recommender & Multi-Horizon Mandi Price Forecaster               |
-| **Model Serialization**     | Joblib                  | `v1.4.2`             | High-efficiency model persistence & compression for Random Forest estimators (`.joblib`)        |
+| **Machine Learning**        | Scikit-Learn & XGBoost  | `v1.6.1 / >=2.1.0`   | Random Forest Crop Yield & Recommender + Log-Return XGBoost Market Price Forecaster             |
+| **Model Serialization**     | Joblib                  | `v1.4.2`             | High-efficiency model persistence & compression for Scikit-Learn/XGBoost estimators (`.joblib`) |
 | **Data Processing**         | NumPy & Pandas          | `v1.26.4 / v2.2.2`   | Dataset transformations & array calculations                                                    |
 | **AI Assistant**            | Groq AI API             | `>=0.18.0`           | Multilingual agricultural LLM chatbot (`openai/gpt-oss-120b` / `openai/gpt-oss-20b`)            |
 | **Database ORM**            | Flask-SQLAlchemy        | `v3.1.1`             | Unified PostgreSQL ORM (Neon / Cloud / Docker)                                                  |
@@ -89,7 +89,7 @@ graph TB
             LiteRT["LiteRT Inference Engine (Custom Deep CNN)"]
             CropRF["Crop Recommender (Random Forest Classifier)"]
             YieldRF["Yield Predictor (Random Forest Regressor)"]
-            MarketRF["Market Forecaster (Random Forest Regressor)"]
+            MarketRF["Market Forecaster (XGBoost Log-Return)"]
             SoilEng["Soil Chemistry N-P-K Balancer"]
             LLM["Groq AI Multilingual LLM Client (GPT-OSS)"]
         end
@@ -139,8 +139,8 @@ AgriAI/
 │   │   ├── disease_model.tflite          # Custom Deep CNN disease detection model (TFLite format)
 │   │   ├── crop_model.joblib             # Scikit-Learn Random Forest crop recommender
 │   │   ├── yield_model.joblib            # Scikit-Learn Random Forest yield predictor
-│   │   ├── market_forecast_model.joblib  # Scikit-Learn Random Forest multi-horizon mandi price forecaster
-│   │   ├── market_metadata.json          # Metadata & features for 100+ commodities & APMC mandis
+│   │   ├── market_forecast_model.joblib  # XGBoost multi-horizon state-level log-return price forecaster
+│   │   ├── market_metadata.json          # Metadata, metrics & features for ~290 commodities across 31 states/UTs
 │   │   └── class_indices.json           # Disease class label mapping (15 plant/disease classes)
 │   ├── routes/
 │   │   ├── auth.py           # User Authentication Routes & Profile Context
@@ -155,7 +155,7 @@ AgriAI/
 │       ├── disease_detection.ipynb          # Clean 6-step Custom CNN trainer & TFLite exporter (15 classes, 10 epochs)
 │       ├── crop_recommendation.ipynb         # Scikit-Learn Crop Recommender trainer
 │       ├── yield_prediction.ipynb           # Scikit-Learn FAO Yield Predictor trainer
-│       └── Market_Price_Forecasting.ipynb   # Scikit-Learn Multi-Horizon Mandi Price Forecaster trainer
+│       └── Market_Price_Forecasting.ipynb   # XGBoost multi-horizon state-level log-return price forecaster trainer
 ├── frontend/
 │   ├── src/
 │   │   ├── api/client.js     # Fetch-based API client with Bearer token authorization
@@ -177,7 +177,6 @@ AgriAI/
 │   │   └── index.css         # Tailwind CSS v4 Theme Tokens, Dark Mode & Base Styles
 │   ├── vercel.json           # Vercel SPA Client-Side Routing Configuration
 │   └── package.json          # Frontend Dependencies & Scripts
-├── .gitattributes            # Excludes .ipynb notebooks from GitHub language stats
 ├── .gitignore                # Environment & Build Ignore Rules
 └── README.md                 # Project Documentation
 ```
@@ -290,7 +289,5 @@ The application can be deployed using a **free-forever cloud stack**:
 | `GET`  | `/api/market/commodities`  | List 100+ supported agricultural commodities with average modal prices & market counts                 |
 | `GET`  | `/api/market/mandis`       | Query APMC mandis, districts, states & modal prices for a selected crop (`?crop=Wheat`)                |
 | `GET/POST` | `/api/market/predict`  | Multi-horizon price forecast (7/14/30 days), peak window & AI selling advice (`?crop=&mandi=&period=`) |
-| `GET/POST` | `/api/market/trend`    | Alias to `/api/market/predict`                                                                         |
-| `GET/POST` | `/api/market/forecast` | Alias to `/api/market/predict`                                                                         |
 | `POST` | `/api/chatbot/message`     | Multilingual AI farming assistant (Groq LLM)                                                           |
 | `GET`  | `/api/predictions/history` | Retrieve recent prediction logs, optionally filtered by `?tool=`                                       |

@@ -68,17 +68,18 @@ def predict_yield():
     }
 
     user_id = get_user_id_from_header()
-    try:
-        log_entry = PredictionHistory(
-            user_id=user_id,
-            tool_type="yield_prediction",
-            input_data=json.dumps({"area": area, "item": item, "year": year, "rainfall_mm": rainfall, "pesticides_tonnes": pesticides, "avg_temp": temp}),
-            result_data=json.dumps({"estimated_yield_tons_per_hectare": per_hectare, "source": source}),
-        )
-        db.session.add(log_entry)
-        db.session.commit()
-    except Exception as err:
-        db.session.rollback()
-        print("Failed to save yield prediction log:", err)
+    if user_id is not None:
+        try:
+            log_entry = PredictionHistory(
+                user_id=user_id,
+                tool_type="yield_prediction",
+                input_data=json.dumps({"area": area, "item": item, "year": year, "rainfall_mm": rainfall, "pesticides_tonnes": pesticides, "avg_temp": temp}),
+                result_data=json.dumps({"estimated_yield_tons_per_hectare": per_hectare, "source": source}),
+            )
+            db.session.add(log_entry)
+            db.session.commit()
+        except Exception as err:
+            db.session.rollback()
+            print("Failed to save yield prediction log:", err)
 
     return jsonify(res_payload)

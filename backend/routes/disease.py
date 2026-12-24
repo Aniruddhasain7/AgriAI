@@ -181,19 +181,20 @@ def predict_disease():
     rec_action = prediction.get("advice") or "Consult local agronomist for detailed treatment."
 
     user_id = get_user_id_from_header()
-    try:
-        log_entry = DiseaseHistory(
-            user_id=user_id,
-            filename=filename,
-            prediction=prediction["label"],
-            confidence_percent=prediction["confidence"],
-            recommended_action=rec_action
-        )
-        db.session.add(log_entry)
-        db.session.commit()
-    except Exception as err:
-        db.session.rollback()
-        print("Failed to save disease detection log to database:", err)
+    if user_id is not None:
+        try:
+            log_entry = DiseaseHistory(
+                user_id=user_id,
+                filename=filename,
+                prediction=prediction["label"],
+                confidence_percent=prediction["confidence"],
+                recommended_action=rec_action
+            )
+            db.session.add(log_entry)
+            db.session.commit()
+        except Exception as err:
+            db.session.rollback()
+            print("Failed to save disease detection log to database:", err)
 
     return jsonify({
         "filename": filename,
